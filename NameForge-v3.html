@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NameForge — Ultimate Gamer Name Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════
+   THEME VARIABLES
+══════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  --bg0:#03030a; --bg1:#07070f; --bg2:#0d0d1a; --bg3:#121220; --bg4:#181828; --bg5:#1e1e30;
+  --t1:#e8eaff; --t2:#8890b8; --t3:#454870; --t4:#252840;
+  --br:rgba(0,245,255,0.1); --br2:rgba(0,245,255,0.22); --br3:rgba(0,245,255,0.38);
+  --card-bg:var(--bg3); --panel-bg:var(--bg2); --input-bg:var(--bg3);
+  --shadow:0 8px 32px rgba(0,0,0,0.6); --shadow-sm:0 4px 16px rgba(0,0,0,0.4);
+  --grid-line:rgba(0,245,255,0.025);
+  --logo-glow:0 0 28px rgba(0,245,255,0.35),0 0 60px rgba(180,79,255,0.15);
+  --logo-glow2:0 0 45px rgba(0,245,255,0.6),0 0 80px rgba(180,79,255,0.3);
+  --fout-text:var(--c); --fout-shadow:0 0 22px rgba(0,245,255,0.45);
+  --scan:rgba(0,0,0,0.04); --radial1:rgba(0,245,255,0.07); --radial2:rgba(180,79,255,0.05);
+}
+[data-theme="light"] {
+  --bg0:#f0f2ff; --bg1:#e8eaf8; --bg2:#ffffff; --bg3:#f5f6fc; --bg4:#eceef8; --bg5:#e4e6f5;
+  --t1:#0d0f2a; --t2:#3a3f6b; --t3:#8890b8; --t4:#c0c4de;
+  --br:rgba(0,100,200,0.12); --br2:rgba(0,100,200,0.25); --br3:rgba(0,100,200,0.4);
+  --card-bg:#ffffff; --panel-bg:#ffffff; --input-bg:#f5f6fc;
+  --shadow:0 8px 32px rgba(100,110,200,0.12); --shadow-sm:0 4px 16px rgba(100,110,200,0.08);
+  --grid-line:rgba(0,100,200,0.04);
+  --logo-glow:0 0 24px rgba(0,150,255,0.25),0 0 48px rgba(100,0,200,0.1);
+  --logo-glow2:0 0 36px rgba(0,150,255,0.45),0 0 70px rgba(100,0,200,0.2);
+  --fout-text:var(--c); --fout-shadow:0 0 16px rgba(0,150,255,0.3);
+  --scan:transparent; --radial1:rgba(0,150,255,0.04); --radial2:rgba(100,0,200,0.02);
+}
+
+/* ACCENT COLORS — same in both themes */
+:root {
+  --c:#00b4d8; --c2:#0096b4; --c3:rgba(0,180,216,0.1);
+  --p:#9b4dff; --p2:rgba(155,77,255,0.1);
+  --pk:#f5007e; --pk2:rgba(245,0,126,0.09);
+  --am:#e6a800; --am2:rgba(230,168,0,0.1);
+  --gn:#00c97a; --gn2:rgba(0,201,122,0.09);
+  --rd:#ff3b4e;
+  --fo:'Orbitron',sans-serif; --fb:'Rajdhani',sans-serif; --fm:'Share Tech Mono',monospace;
+  --r:10px; --r2:14px; --r3:18px;
+  --transition:0.25s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg0);color:var(--t1);min-height:100vh;overflow-x:hidden;transition:background var(--transition),color var(--transition)}
+
+/* ── BG EFFECTS ── */
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0;transition:.3s}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 100% 60% at 50% -10%,var(--radial1) 0%,transparent 55%),radial-gradient(ellipse 50% 40% at 90% 80%,var(--radial2) 0%,transparent 50%);pointer-events:none;z-index:0;transition:.3s}
+.scanlines{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,var(--scan) 3px,var(--scan) 4px);pointer-events:none;z-index:1}
+.w{max-width:1160px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+
+/* ── HEADER ── */
+header{padding:18px 0 16px;border-bottom:1px solid var(--br);background:var(--bg0);transition:background var(--transition),border-color var(--transition);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.lico{width:42px;height:42px;background:linear-gradient(135deg,var(--c),var(--p));border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:var(--logo-glow);animation:lb 3s ease-in-out infinite;flex-shrink:0}
+@keyframes lb{0%,100%{box-shadow:var(--logo-glow)}50%{box-shadow:var(--logo-glow2)}}
+.ltxt{font-family:var(--fo);font-size:20px;font-weight:900;background:linear-gradient(90deg,var(--c),var(--p),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px}
+.lsub{font-family:var(--fm);font-size:9px;color:var(--t3);letter-spacing:3px;margin-top:1px}
+
+/* ── HEADER CONTROLS ── */
+.hctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hbadges{display:flex;gap:5px;flex-wrap:wrap}
+.hb{font-family:var(--fm);font-size:9px;padding:3px 9px;border-radius:4px;border:1px solid;letter-spacing:1px;cursor:default}
+.hb-c{color:var(--c);border-color:rgba(0,180,216,0.3);background:var(--c3)}
+.hb-p{color:var(--p);border-color:rgba(155,77,255,0.3);background:var(--p2)}
+.hb-pk{color:var(--pk);border-color:rgba(245,0,126,0.3);background:var(--pk2)}
+.hb-gn{color:var(--gn);border-color:rgba(0,201,122,0.3);background:var(--gn2)}
+
+/* ── LANGUAGE SELECTOR ── */
+.lang-wrap{position:relative}
+.lang-btn{display:flex;align-items:center;gap:6px;padding:7px 12px;background:var(--card-bg);border:1px solid var(--br2);border-radius:8px;color:var(--t1);cursor:pointer;font-family:var(--fb);font-size:12px;font-weight:600;letter-spacing:1px;transition:all .2s;white-space:nowrap}
+.lang-btn:hover{border-color:var(--c);color:var(--c)}
+.lang-flag{font-size:16px}
+.lang-code{font-family:var(--fm);font-size:10px;letter-spacing:1px}
+.lang-arrow{font-size:9px;opacity:.5;transition:transform .2s}
+.lang-wrap.open .lang-arrow{transform:rotate(180deg)}
+.lang-dropdown{position:absolute;top:calc(100% + 6px);right:0;background:var(--panel-bg);border:1px solid var(--br2);border-radius:var(--r2);padding:6px;min-width:200px;z-index:999;box-shadow:var(--shadow);display:none;max-height:320px;overflow-y:auto}
+.lang-wrap.open .lang-dropdown{display:block;animation:ddopen .2s ease-out}
+@keyframes ddopen{from{opacity:0;transform:translateY(-8px)}}
+.lang-group-lbl{font-family:var(--fm);font-size:9px;color:var(--t3);letter-spacing:2px;text-transform:uppercase;padding:6px 8px 4px;border-top:1px solid var(--br);margin-top:4px}
+.lang-group-lbl:first-child{border-top:none;margin-top:0}
+.lang-opt{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;cursor:pointer;transition:all .15s}
+.lang-opt:hover,.lang-opt.active{background:var(--c3);color:var(--c)}
+.lang-opt .lf{font-size:16px}
+.lang-opt .ln{font-family:var(--fb);font-size:13px;font-weight:600;flex:1}
+.lang-opt .lnative{font-size:11px;color:var(--t3)}
+.lang-opt.active .lnative{color:var(--c)}
+
+/* ── THEME TOGGLE ── */
+.theme-toggle{width:52px;height:28px;background:var(--bg3);border:1px solid var(--br2);border-radius:999px;cursor:pointer;position:relative;transition:all .3s;flex-shrink:0}
+.theme-toggle::before{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--p));transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+[data-theme="light"] .theme-toggle::before{transform:translateX(24px);background:linear-gradient(135deg,#f59e0b,#f97316)}
+.theme-icon{position:absolute;top:50%;transform:translateY(-50%);font-size:11px;transition:opacity .3s}
+.theme-icon.moon{right:7px;opacity:1}
+.theme-icon.sun{left:7px;opacity:0}
+[data-theme="light"] .theme-icon.moon{opacity:0}
+[data-theme="light"] .theme-icon.sun{opacity:1}
+
+/* ── GAME BAR ── */
+.gbar{padding:14px 0;border-bottom:1px solid var(--br);background:var(--bg0);transition:background var(--transition)}
+.gbari{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.glbl{font-family:var(--fm);font-size:9px;color:var(--t3);letter-spacing:3px;margin-right:2px;white-space:nowrap}
+.gbtn{display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--card-bg);border:1px solid var(--br);border-radius:8px;color:var(--t2);cursor:pointer;font-family:var(--fb);font-size:12px;font-weight:600;letter-spacing:1px;transition:all .2s;white-space:nowrap}
+.gbtn.ff{--gc:var(--am);--gbc:rgba(230,168,0,0.09)}
+.gbtn.pubg{--gc:var(--pk);--gbc:rgba(245,0,126,0.07)}
+.gbtn.rb{--gc:#38c9ff;--gbc:rgba(56,201,255,0.08)}
+.gbtn.mc{--gc:var(--gn);--gbc:var(--gn2)}
+.gbtn.fn{--gc:var(--p);--gbc:var(--p2)}
+.gbtn.any{--gc:var(--c);--gbc:var(--c3)}
+.gbtn:hover,.gbtn.active{border-color:var(--gc,var(--br2));color:var(--gc,var(--t1));background:var(--gbc,var(--bg4))}
+
+/* ── NAV ── */
+.nav{border-bottom:1px solid var(--br);background:var(--bg0);transition:background var(--transition)}
+.navi{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none}
+.navi::-webkit-scrollbar{display:none}
+.nt{font-family:var(--fb);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:13px 18px;background:none;border:none;border-bottom:2px solid transparent;color:var(--t3);cursor:pointer;white-space:nowrap;transition:all .2s;position:relative;top:1px}
+.nt:hover{color:var(--t2)}
+.nt.on{color:var(--c);border-bottom-color:var(--c)}
+.nbadge{font-family:var(--fm);font-size:7px;padding:2px 5px;background:var(--pk);color:#fff;border-radius:3px;margin-left:5px;vertical-align:middle;letter-spacing:1px;animation:nb 2s ease-in-out infinite}
+@keyframes nb{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* ── PANELS ── */
+.panel{background:var(--panel-bg);border:1px solid var(--br);border-radius:var(--r3);padding:24px;margin-bottom:20px;position:relative;overflow:hidden;transition:background var(--transition),border-color var(--transition);box-shadow:var(--shadow-sm)}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),var(--p),transparent);opacity:.25;transition:opacity var(--transition)}
+[data-theme="light"] .panel::before{opacity:.4}
+.slbl{font-family:var(--fm);font-size:9px;letter-spacing:3px;color:var(--t3);text-transform:uppercase;margin-bottom:7px}
+.sttl{font-family:var(--fo);font-size:16px;font-weight:700;color:var(--t1);margin-bottom:18px;letter-spacing:1px}
+.flbl{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--t3);text-transform:uppercase;margin-bottom:5px}
+
+/* ── INPUTS ── */
+.inp{background:var(--input-bg);border:1px solid var(--br2);border-radius:var(--r);padding:12px 15px;font-family:var(--fo);font-size:17px;font-weight:700;color:var(--t1);outline:none;transition:border-color .2s,box-shadow .2s,background var(--transition);letter-spacing:2px;width:100%}
+.inp::placeholder{color:var(--t4);font-size:12px;font-weight:400;letter-spacing:1px;font-family:var(--fb)}
+.inp:focus{border-color:var(--c);box-shadow:0 0 20px rgba(0,180,216,0.1),inset 0 0 14px rgba(0,180,216,0.03)}
+.inp-sm{font-size:13px;font-family:var(--fb);font-weight:600;letter-spacing:1px;padding:9px 12px}
+.sel{background:var(--input-bg);border:1px solid var(--br);border-radius:var(--r);padding:9px 12px;font-family:var(--fb);font-size:13px;color:var(--t1);outline:none;cursor:pointer;appearance:none;width:100%;transition:border-color .2s,background var(--transition)}
+.sel:focus{border-color:var(--c)}
+
+/* ── BUTTONS ── */
+.btn{font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:10px 17px;border-radius:var(--r);border:1px solid;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn-c{background:linear-gradient(135deg,var(--c),var(--c2));border-color:var(--c);color:#fff;box-shadow:0 4px 16px rgba(0,180,216,0.25)}
+.btn-c:hover{box-shadow:0 4px 28px rgba(0,180,216,0.5);transform:translateY(-1px)}
+.btn-p{background:linear-gradient(135deg,var(--p),#7830cc);border-color:var(--p);color:#fff;box-shadow:0 4px 16px rgba(155,77,255,0.28)}
+.btn-p:hover{box-shadow:0 4px 28px rgba(155,77,255,0.5);transform:translateY(-1px)}
+.btn-pk{background:linear-gradient(135deg,var(--pk),#c0006b);border-color:var(--pk);color:#fff;box-shadow:0 4px 16px rgba(245,0,126,0.22)}
+.btn-pk:hover{box-shadow:0 4px 28px rgba(245,0,126,0.48);transform:translateY(-1px)}
+.btn-g{background:transparent;border-color:var(--br2);color:var(--t2)}
+.btn-g:hover{border-color:var(--c);color:var(--c);background:var(--c3)}
+.btn-dr{background:transparent;border-color:rgba(255,59,78,0.3);color:var(--rd)}
+.btn-dr:hover{background:rgba(255,59,78,0.08)}
+.btn-sm{font-size:9px;padding:7px 12px;border-radius:7px}
+
+/* ── FILTER CHIPS ── */
+.fr{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+.fc{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;padding:5px 13px;background:var(--card-bg);border:1px solid var(--br);border-radius:999px;color:var(--t3);cursor:pointer;transition:all .15s}
+.fc:hover,.fc.on{border-color:var(--c);color:var(--c);background:var(--c3)}
+
+/* ── STYLE CARDS ── */
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:11px}
+.sc{background:var(--card-bg);border:1px solid var(--br);border-radius:var(--r2);padding:16px;position:relative;transition:all .2s;overflow:hidden;box-shadow:var(--shadow-sm)}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:0;transition:.2s}
+.sc:hover{border-color:var(--br2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.sc:hover::after{opacity:.5}
+.ctag{font-family:var(--fm);font-size:8px;letter-spacing:2px;color:var(--t3);margin-bottom:7px;text-transform:uppercase}
+.cres{font-size:18px;color:var(--t1);word-break:break-all;line-height:1.4;min-height:28px;margin-bottom:11px}
+.ca{display:flex;gap:6px;align-items:center}
+.cpb{font-family:var(--fm);font-size:9px;letter-spacing:1px;padding:5px 11px;background:transparent;border:1px solid var(--br2);border-radius:5px;color:var(--t2);cursor:pointer;transition:all .15s}
+.cpb:hover{border-color:var(--c);color:var(--c)}
+.cpb.ok{border-color:var(--gn);color:var(--gn)}
+.fab{width:27px;height:27px;background:transparent;border:1px solid var(--br);border-radius:5px;color:var(--t4);cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.fab:hover,.fab.on{border-color:var(--am);color:var(--am)}
+.vbt{width:27px;height:27px;background:transparent;border:1px solid var(--br);border-radius:5px;color:var(--t4);cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.vbt:hover{border-color:var(--pk);color:var(--pk)}
+
+/* ── INPUT ROW ── */
+.irow{display:flex;gap:9px;margin-bottom:16px;align-items:stretch}
+.opts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.og{display:flex;align-items:center;gap:7px}
+.olbl{font-family:var(--fm);font-size:9px;color:var(--t3);letter-spacing:2px;text-transform:uppercase}
+.ts{display:flex;background:var(--input-bg);border:1px solid var(--br);border-radius:7px;overflow:hidden;transition:background var(--transition)}
+.tb{font-family:var(--fm);font-size:9px;padding:6px 11px;background:none;border:none;color:var(--t3);cursor:pointer;transition:all .15s;letter-spacing:1px}
+.tb.on{background:var(--c3);color:var(--c)}
+
+/* ── SYMBOL DOCK ── */
+.symd{background:var(--panel-bg);border:1px solid var(--br);border-radius:var(--r2);padding:15px;margin-bottom:18px;box-shadow:var(--shadow-sm);transition:background var(--transition),border-color var(--transition)}
+.symc{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}
+.scb{font-size:9px;font-family:var(--fm);letter-spacing:1px;padding:4px 11px;background:var(--card-bg);border:1px solid var(--br);border-radius:5px;color:var(--t3);cursor:pointer;transition:all .15s}
+.scb:hover,.scb.on{border-color:var(--c);color:var(--c);background:var(--c3)}
+.sg{display:flex;gap:5px;flex-wrap:wrap}
+.sb{width:34px;height:34px;font-size:16px;background:var(--card-bg);border:1px solid var(--br);border-radius:7px;color:var(--t1);cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.sb:hover{border-color:var(--c);background:var(--c3);transform:scale(1.1)}
+
+/* ── FRAMES ── */
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:7px;margin-bottom:18px}
+.fo{background:var(--card-bg);border:1px solid var(--br);border-radius:var(--r);padding:12px;cursor:pointer;transition:all .2s;text-align:center}
+.fo:hover,.fo.on{border-color:var(--c);background:var(--c3)}
+.fp{font-size:13px;color:var(--t1);word-break:break-all;line-height:1.5}
+.fn2{font-family:var(--fm);font-size:8px;color:var(--t3);margin-top:4px;letter-spacing:1px}
+.fout{background:var(--bg0);border:1px solid var(--br2);border-radius:var(--r2);padding:22px;text-align:center;font-size:20px;color:var(--fout-text);word-break:break-all;margin-bottom:14px;min-height:66px;display:flex;align-items:center;justify-content:center;text-shadow:var(--fout-shadow);transition:background var(--transition),border-color var(--transition)}
+[data-theme="dark"] .fout{animation:flk 5s infinite}
+@keyframes flk{0%,94%,100%{opacity:1}95%{opacity:.88}97%{opacity:.95}}
+
+/* ── PROFILE CARD ── */
+.pform{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:24px}
+@media(max-width:560px){.pform{grid-template-columns:1fr}}
+.pcw{max-width:520px;margin:0 auto 18px}
+.pc{border:1px solid var(--br2);border-radius:20px;padding:26px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+[data-theme="dark"] .pc{background:linear-gradient(135deg,var(--bg4) 0%,#0e0e20 100%)}
+[data-theme="light"] .pc{background:linear-gradient(135deg,#f8f9ff 0%,#eef0ff 100%)}
+[data-theme="dark"] .pc::before{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg,transparent,rgba(0,180,216,0.02) 25%,transparent 50%,rgba(155,77,255,0.02) 75%,transparent);animation:rotb 12s linear infinite}
+[data-theme="light"] .pc::before{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg,transparent,rgba(0,150,200,0.015) 25%,transparent 50%,rgba(100,0,200,0.015) 75%,transparent);animation:rotb 12s linear infinite}
+@keyframes rotb{to{transform:rotate(360deg)}}
+.pch{display:flex;gap:16px;align-items:center;margin-bottom:18px;position:relative;z-index:1}
+.pcav{width:70px;height:70px;border-radius:15px;background:linear-gradient(135deg,var(--c),var(--p));display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;position:relative}
+.pcav::after{content:'';position:absolute;inset:-3px;border-radius:17px;background:linear-gradient(135deg,var(--c),var(--p),var(--pk));z-index:-1;opacity:.4}
+.pcnm{font-family:var(--fo);font-size:22px;font-weight:900;color:var(--t1);letter-spacing:2px;word-break:break-all;line-height:1.1}
+.pcgt{font-family:var(--fm);font-size:10px;color:var(--c);letter-spacing:2px;margin-top:4px}
+.pctl{font-family:var(--fm);font-size:10px;color:var(--t3);margin-top:3px;font-style:italic}
+.pcst{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;position:relative;z-index:1;margin-bottom:16px}
+.pcs{border:1px solid var(--br);border-radius:9px;padding:11px;text-align:center;transition:background var(--transition)}
+[data-theme="dark"] .pcs{background:rgba(0,0,0,.32)}
+[data-theme="light"] .pcs{background:rgba(255,255,255,.7)}
+.pcsv{font-family:var(--fo);font-size:17px;font-weight:700;color:var(--c)}
+.pcsk{font-family:var(--fm);font-size:8px;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+.pcb{display:flex;gap:6px;flex-wrap:wrap;position:relative;z-index:1}
+.pb{font-family:var(--fm);font-size:9px;padding:3px 9px;border-radius:5px;letter-spacing:1px}
+.pb-c{background:rgba(0,180,216,.09);color:var(--c);border:1px solid rgba(0,180,216,.2)}
+.pb-pk{background:rgba(245,0,126,.09);color:var(--pk);border:1px solid rgba(245,0,126,.2)}
+.pb-am{background:rgba(230,168,0,.09);color:var(--am);border:1px solid rgba(230,168,0,.2)}
+.pb-p{background:rgba(155,77,255,.09);color:var(--p);border:1px solid rgba(155,77,255,.2)}
+
+/* ── AI ── */
+.aih{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+.aid{width:9px;height:9px;background:var(--gn);border-radius:50%;animation:ab 1.5s ease-in-out infinite;box-shadow:0 0 7px var(--gn)}
+@keyframes ab{0%,100%{opacity:1}50%{opacity:.2}}
+.aitl{font-family:var(--fo);font-size:15px;font-weight:700;color:var(--t1)}
+.aisb{font-family:var(--fm);font-size:9px;color:var(--t3);letter-spacing:2px;margin-top:2px}
+.aic{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:11px;margin-bottom:16px}
+.aig{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px}
+.ac{background:var(--card-bg);border:1px solid var(--br);border-radius:var(--r);padding:13px 15px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.ac:hover{border-color:var(--c);background:var(--c3)}
+.ac.ld{animation:sk 1.5s ease-in-out infinite}
+@keyframes sk{0%,100%{opacity:.35}50%{opacity:.7}}
+.an{font-family:var(--fo);font-size:13px;font-weight:700;color:var(--t1);margin-bottom:3px;word-break:break-all}
+.as{font-family:var(--fm);font-size:8px;color:var(--t3);letter-spacing:1px}
+.aub{position:absolute;top:6px;right:6px;font-size:8px;font-family:var(--fm);padding:2px 7px;background:var(--c3);border:1px solid var(--br2);border-radius:3px;color:var(--c);opacity:0;transition:.15s;cursor:pointer;letter-spacing:1px}
+.ac:hover .aub{opacity:1}
+
+/* ── CLAN ── */
+.clr{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.clm{display:flex;gap:6px;flex-wrap:wrap;min-height:44px;margin-bottom:16px;align-items:flex-start;padding:9px;background:var(--bg1);border:1px solid var(--br);border-radius:var(--r);transition:background var(--transition)}
+.mt{display:flex;align-items:center;gap:6px;background:var(--card-bg);border:1px solid var(--br2);border-radius:6px;padding:6px 11px;font-family:var(--fo);font-size:11px;color:var(--c)}
+.mr{background:none;border:none;color:var(--t3);cursor:pointer;font-size:12px;line-height:1;transition:.15s}
+.mr:hover{color:var(--pk)}
+.co{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.cc{background:var(--card-bg);border:1px solid var(--br);border-radius:var(--r);padding:13px;transition:all .2s}
+.cc:hover{border-color:var(--br2)}
+.cr{font-family:var(--fm);font-size:8px;letter-spacing:2px;color:var(--am);margin-bottom:4px;text-transform:uppercase}
+.cn{font-family:var(--fo);font-size:14px;font-weight:700;color:var(--t1);word-break:break-all;margin-bottom:9px}
+.ccp{font-family:var(--fm);font-size:8px;padding:4px 9px;background:transparent;border:1px solid var(--br);border-radius:4px;color:var(--t2);cursor:pointer;letter-spacing:1px;transition:all .15s}
+.ccp:hover{border-color:var(--c);color:var(--c)}
+
+/* ── BATTLE ── */
+.bsetup{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end;margin-bottom:22px}
+@media(max-width:560px){.bsetup{grid-template-columns:1fr}}
+.vsb{display:flex;align-items:center;justify-content:center;padding-bottom:8px}
+.vsci{width:48px;height:48px;background:linear-gradient(135deg,var(--pk),var(--p));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fo);font-size:13px;font-weight:900;color:#fff;box-shadow:0 0 22px rgba(245,0,126,0.35);animation:vsp 2s ease-in-out infinite}
+@keyframes vsp{0%,100%{box-shadow:0 0 22px rgba(245,0,126,0.35)}50%{box-shadow:0 0 36px rgba(245,0,126,0.6),0 0 60px rgba(155,77,255,0.2)}}
+.bctrl{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.barena{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+@media(max-width:480px){.barena{grid-template-columns:1fr}}
+.bac{background:var(--card-bg);border:2px solid var(--br);border-radius:var(--r2);padding:20px;text-align:center;position:relative;transition:all .3s;overflow:hidden}
+.bac.win{border-color:var(--am);box-shadow:0 0 36px rgba(230,168,0,0.15)}
+.banm{font-family:var(--fo);font-size:20px;font-weight:900;color:var(--t1);word-break:break-all;margin-bottom:5px;min-height:32px}
+.bast{font-family:var(--fm);font-size:8px;color:var(--t3);letter-spacing:2px;margin-bottom:16px}
+.bav{font-family:var(--fo);font-size:34px;font-weight:900;margin-bottom:5px;transition:all .3s}
+.bap{font-family:var(--fm);font-size:10px;color:var(--t3);letter-spacing:2px;margin-bottom:16px}
+.bbar{height:5px;background:var(--br);border-radius:3px;margin-bottom:16px;overflow:hidden}
+.bbarf{height:100%;border-radius:3px;transition:width .6s cubic-bezier(.34,1.56,.64,1)}
+.bac.bl .bav{color:var(--c)}
+.bac.br .bav{color:var(--pk)}
+.bac.bl .bbarf{background:linear-gradient(90deg,var(--c),var(--p))}
+.bac.br .bbarf{background:linear-gradient(90deg,var(--pk),var(--p))}
+.vbtn{width:100%;padding:11px;font-family:var(--fo);font-size:10px;font-weight:700;letter-spacing:2px;border-radius:var(--r);border:1px solid;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.vbl{background:transparent;border-color:var(--br2);color:var(--c)}
+.vbl:hover:not(:disabled){background:var(--c3);border-color:var(--c)}
+.vbr{background:transparent;border-color:rgba(245,0,126,0.22);color:var(--pk)}
+.vbr:hover:not(:disabled){background:var(--pk2);border-color:var(--pk)}
+.vbtn:disabled{opacity:.38;cursor:not-allowed}
+.wcrown{position:absolute;top:-2px;left:50%;transform:translateX(-50%);font-size:24px;animation:cb .5s ease-out}
+@keyframes cb{0%{transform:translateX(-50%) translateY(-10px) scale(.4);opacity:0}100%{transform:translateX(-50%) translateY(-2px) scale(1);opacity:1}}
+.vmsg{text-align:center;font-family:var(--fm);font-size:11px;color:var(--gn);letter-spacing:2px;padding:13px;animation:fi .4s ease-out}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}}
+.bh{margin-top:18px}
+.bhr{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:var(--card-bg);border:1px solid var(--br);border-radius:var(--r);margin-bottom:6px;font-family:var(--fo);font-size:11px;flex-wrap:wrap;gap:6px}
+.bhw{color:var(--am);font-weight:700}
+.bhv{color:var(--t3)}
+.bhl{color:var(--t3)}
+.bhs{font-family:var(--fm);font-size:9px;color:var(--t3);letter-spacing:1px}
+
+/* ── FAVS ── */
+.fg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:8px}
+.fvc{background:var(--card-bg);border:1px solid var(--br);border-radius:var(--r);padding:12px;display:flex;align-items:center;gap:8px}
+.fvn{font-family:var(--fo);font-size:13px;color:var(--t1);word-break:break-all;flex:1;letter-spacing:1px}
+.fva{display:flex;gap:4px;flex-shrink:0}
+.ib{width:26px;height:26px;background:transparent;border:1px solid var(--br);border-radius:5px;color:var(--t3);cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.ib:hover{border-color:var(--c);color:var(--c)}
+.ib.d:hover{border-color:var(--rd);color:var(--rd)}
+
+/* ── HISTORY ── */
+.hs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:3px;margin-bottom:12px}
+.hs::-webkit-scrollbar{display:none}
+.hp{font-family:var(--fo);font-size:10px;padding:4px 13px;background:var(--card-bg);border:1px solid var(--br);border-radius:999px;color:var(--t2);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s;letter-spacing:1px}
+.hp:hover{border-color:var(--c);color:var(--c)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--panel-bg);border:1px solid var(--c);border-radius:var(--r);padding:11px 18px;font-family:var(--fm);font-size:11px;color:var(--c);z-index:9999;box-shadow:var(--shadow),0 0 22px rgba(0,180,216,0.18);transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);letter-spacing:1px}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── SHARE BAR ── */
+.sbar{background:var(--panel-bg);border:1px solid var(--br);border-radius:var(--r2);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:36px;box-shadow:var(--shadow-sm)}
+.surl{font-family:var(--fm);font-size:11px;color:var(--t3)}.surl span{color:var(--c)}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--br);padding:22px 0}
+.foot{font-family:var(--fm);font-size:10px;color:var(--t3);letter-spacing:2px;text-align:center}
+.foot a{color:var(--c);text-decoration:none}.foot a:hover{text-decoration:underline}
+
+/* ── LANG INDICATOR ── */
+.lang-indicator{display:inline-flex;align-items:center;gap:5px;font-family:var(--fm);font-size:9px;color:var(--t3);letter-spacing:1px;padding:4px 10px;background:var(--card-bg);border:1px solid var(--br);border-radius:5px}
+
+/* ── EMPTY ── */
+.emp{text-align:center;padding:40px;color:var(--t3);font-family:var(--fm);font-size:11px;letter-spacing:2px}
+
+/* ── TAB PANELS ── */
+.tp{display:none}.tp.on{display:block}
+
+/* ── RTL SUPPORT ── */
+[dir="rtl"] .irow{flex-direction:row-reverse}
+[dir="rtl"] .opts{flex-direction:row-reverse}
+[dir="rtl"] header{direction:rtl}
+
+@media(max-width:620px){.irow{flex-wrap:wrap}.g2{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.aig{grid-template-columns:1fr 1fr}.hctrl{gap:5px}}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+
+<header>
+  <div class="w">
+    <div class="hdr">
+      <div class="logo">
+        <div class="lico">⚔</div>
+        <div><div class="ltxt">NAMEFORGE</div><div class="lsub" id="hSubtitle">Ultimate Gamer Identity System</div></div>
+      </div>
+      <div class="hctrl">
+        <div class="hbadges">
+          <span class="hb hb-gn">FREE FIRE</span>
+          <span class="hb hb-pk">PUBG</span>
+          <span class="hb hb-p">ROBLOX</span>
+          <span class="hb hb-c" id="hAllGames">ALL GAMES</span>
+        </div>
+
+        <!-- Language Selector -->
+        <div class="lang-wrap" id="langWrap">
+          <button class="lang-btn" onclick="toggleLang()" id="langBtn">
+            <span class="lang-flag" id="langFlag">🌐</span>
+            <span class="lang-code" id="langCode">EN</span>
+            <span class="lang-arrow">▼</span>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+
+            <div class="lang-group-lbl">Popular</div>
+            <div class="lang-opt active" onclick="setLang('en')" data-lang="en"><span class="lf">🇬🇧</span><span class="ln">English</span><span class="lnative">English</span></div>
+            <div class="lang-opt" onclick="setLang('ar')" data-lang="ar"><span class="lf">🇸🇦</span><span class="ln">Arabic</span><span class="lnative">العربية</span></div>
+            <div class="lang-opt" onclick="setLang('hi')" data-lang="hi"><span class="lf">🇮🇳</span><span class="ln">Hindi</span><span class="lnative">हिन्दी</span></div>
+            <div class="lang-opt" onclick="setLang('fr')" data-lang="fr"><span class="lf">🇫🇷</span><span class="ln">French</span><span class="lnative">Français</span></div>
+            <div class="lang-opt" onclick="setLang('es')" data-lang="es"><span class="lf">🇪🇸</span><span class="ln">Spanish</span><span class="lnative">Español</span></div>
+            <div class="lang-opt" onclick="setLang('pt')" data-lang="pt"><span class="lf">🇧🇷</span><span class="ln">Portuguese</span><span class="lnative">Português</span></div>
+
+            <div class="lang-group-lbl">Asia</div>
+            <div class="lang-opt" onclick="setLang('id')" data-lang="id"><span class="lf">🇮🇩</span><span class="ln">Indonesian</span><span class="lnative">Bahasa Indonesia</span></div>
+            <div class="lang-opt" onclick="setLang('th')" data-lang="th"><span class="lf">🇹🇭</span><span class="ln">Thai</span><span class="lnative">ภาษาไทย</span></div>
+            <div class="lang-opt" onclick="setLang('vi')" data-lang="vi"><span class="lf">🇻🇳</span><span class="ln">Vietnamese</span><span class="lnative">Tiếng Việt</span></div>
+            <div class="lang-opt" onclick="setLang('tr')" data-lang="tr"><span class="lf">🇹🇷</span><span class="ln">Turkish</span><span class="lnative">Türkçe</span></div>
+            <div class="lang-opt" onclick="setLang('ru')" data-lang="ru"><span class="lf">🇷🇺</span><span class="ln">Russian</span><span class="lnative">Русский</span></div>
+
+            <div class="lang-group-lbl">More</div>
+            <div class="lang-opt" onclick="setLang('de')" data-lang="de"><span class="lf">🇩🇪</span><span class="ln">German</span><span class="lnative">Deutsch</span></div>
+            <div class="lang-opt" onclick="setLang('it')" data-lang="it"><span class="lf">🇮🇹</span><span class="ln">Italian</span><span class="lnative">Italiano</span></div>
+            <div class="lang-opt" onclick="setLang('pl')" data-lang="pl"><span class="lf">🇵🇱</span><span class="ln">Polish</span><span class="lnative">Polski</span></div>
+            <div class="lang-opt" onclick="setLang('ro')" data-lang="ro"><span class="lf">🇷🇴</span><span class="ln">Romanian</span><span class="lnative">Română</span></div>
+            <div class="lang-opt" onclick="setLang('ms')" data-lang="ms"><span class="lf">🇲🇾</span><span class="ln">Malay</span><span class="lnative">Bahasa Melayu</span></div>
+          </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+          <span class="theme-icon sun">☀</span>
+          <span class="theme-icon moon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="gbar">
+  <div class="w">
+    <div class="gbari">
+      <span class="glbl" id="gbarLbl">GAME MODE</span>
+      <button class="gbtn ff" onclick="setGame('ff',this)">🔥 Free Fire</button>
+      <button class="gbtn pubg" onclick="setGame('pubg',this)">🪖 PUBG / BGMI</button>
+      <button class="gbtn rb" onclick="setGame('rb',this)">🎮 Roblox</button>
+      <button class="gbtn mc" onclick="setGame('mc',this)">⛏ Minecraft</button>
+      <button class="gbtn fn" onclick="setGame('fn',this)">⚡ Fortnite</button>
+      <button class="gbtn any" onclick="setGame('any',this)" id="btnUniversal">✦ Universal</button>
+    </div>
+  </div>
+</div>
+
+<div class="w" style="padding-top:24px">
+  <div class="nav">
+    <div class="navi">
+      <button class="nt on" onclick="TAB('styles',this)" data-i18n="tab_styles">Styles</button>
+      <button class="nt" onclick="TAB('frames',this)" data-i18n="tab_frames">Frames</button>
+      <button class="nt" onclick="TAB('ai',this)" data-i18n="tab_ai">AI Names</button>
+      <button class="nt" onclick="TAB('profile',this)" data-i18n="tab_profile">Profile Card</button>
+      <button class="nt" onclick="TAB('clan',this)" data-i18n="tab_clan">Clan Builder</button>
+      <button class="nt" onclick="TAB('battle',this)"><span data-i18n="tab_battle">Name Battle</span> <span class="nbadge">NEW</span></button>
+      <button class="nt" onclick="TAB('favs',this)"><span data-i18n="tab_favs">Favorites</span> <span id="favc"></span></button>
+    </div>
+  </div>
+
+  <!-- ═══ STYLES ═══ -->
+  <div id="tab-styles" class="tp on">
+    <div class="panel">
+      <div class="irow">
+        <input type="text" id="mi" class="inp" data-i18n-ph="input_placeholder" placeholder="Enter your gamer tag…" value="Shadow" oninput="oI()" maxlength="30">
+        <button class="btn btn-g" onclick="clrI()" data-i18n="btn_clear">Clear</button>
+        <button class="btn btn-c" onclick="rndN()" data-i18n="btn_random">Random</button>
+      </div>
+      <div id="hst" class="hs" style="display:none"></div>
+      <div class="opts">
+        <div class="og">
+          <span class="olbl" data-i18n="opt_case">Case</span>
+          <div class="ts">
+            <button class="tb on" id="cO" onclick="sCase('orig',this)" data-i18n="case_orig">Orig</button>
+            <button class="tb" id="cU" onclick="sCase('upper',this)">UPPER</button>
+            <button class="tb" id="cL" onclick="sCase('lower',this)">lower</button>
+          </div>
+        </div>
+        <div class="og">
+          <span class="olbl" data-i18n="opt_space">Space</span>
+          <div class="ts">
+            <button class="tb on" id="sN" onclick="sSpc('none',this)" data-i18n="space_normal">Normal</button>
+            <button class="tb" id="sO" onclick="sSpc('one',this)">S P A C E</button>
+            <button class="tb" id="sD" onclick="sSpc('dot',this)">S·P·A·C·E</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="symd"><div class="symc" id="symc"></div><div class="sg" id="syg"></div></div>
+    <div class="fr" id="frow"></div>
+    <div class="g2" id="cg"></div>
+  </div>
+
+  <!-- ═══ FRAMES ═══ -->
+  <div id="tab-frames" class="tp">
+    <div class="panel">
+      <div class="slbl" data-i18n="frames_lbl">Gamer Frames</div>
+      <div class="sttl" data-i18n="frames_ttl">Surround your name with iconic borders</div>
+      <div class="fg" id="frmg"></div>
+      <div id="frmo" class="fout">Shadow</div>
+      <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-c" onclick="cpFrm()" data-i18n="btn_copy_frame">Copy Frame</button>
+        <button class="btn btn-g btn-sm" onclick="cpAllFrm()" data-i18n="btn_copy_all">Copy All Frames</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ AI ═══ -->
+  <div id="tab-ai" class="tp">
+    <div class="panel">
+      <div class="aih">
+        <div class="aid"></div>
+        <div>
+          <div class="aitl" data-i18n="ai_title">AI Name Generator</div>
+          <div class="aisb" data-i18n="ai_sub">Powered by Claude · Unique names for your exact style</div>
+        </div>
+      </div>
+      <div class="aic">
+        <div><div class="flbl" data-i18n="ai_vibe">Vibe</div>
+          <select id="aiv" class="sel">
+            <option value="dark" data-i18n="vibe_dark">Dark &amp; Mysterious</option>
+            <option value="fire" data-i18n="vibe_fire">Fire &amp; Aggression</option>
+            <option value="ghost" data-i18n="vibe_ghost">Ghost / Stealth</option>
+            <option value="dragon" data-i18n="vibe_dragon">Dragon / Mythical</option>
+            <option value="cyber" data-i18n="vibe_cyber">Cyber / Tech</option>
+            <option value="god" data-i18n="vibe_god">God-tier / OP</option>
+            <option value="cute" data-i18n="vibe_cute">Cute &amp; Savage</option>
+            <option value="military" data-i18n="vibe_military">Military / Tactical</option>
+          </select></div>
+        <div><div class="flbl" data-i18n="ai_game">Game</div>
+          <select id="aig" class="sel">
+            <option value="freefire">Free Fire</option><option value="pubg">PUBG / BGMI</option>
+            <option value="roblox">Roblox</option><option value="minecraft">Minecraft</option>
+            <option value="fortnite">Fortnite</option><option value="any" data-i18n="game_any">Any Game</option>
+          </select></div>
+        <div><div class="flbl" data-i18n="ai_length">Length</div>
+          <select id="ail" class="sel">
+            <option value="short" data-i18n="len_short">Short (4-7 chars)</option>
+            <option value="medium" data-i18n="len_medium">Medium (8-12 chars)</option>
+            <option value="fancy" data-i18n="len_fancy">Fancy Unicode</option>
+            <option value="symbol" data-i18n="len_symbol">Symbol-heavy</option>
+            <option value="word" data-i18n="len_word">Word combo</option>
+          </select></div>
+        <div><div class="flbl" data-i18n="ai_keyword">Keyword (optional)</div>
+          <input type="text" id="aik" class="inp inp-sm" data-i18n-ph="kw_placeholder" placeholder="fire, shadow, ghost…"></div>
+      </div>
+      <button class="btn btn-p" style="margin-bottom:20px" onclick="genAI()" data-i18n="btn_generate">⚡ Generate 12 Names</button>
+      <div class="aig" id="aigs"><div class="emp" data-i18n="ai_empty">HIT GENERATE TO CREATE UNIQUE AI-POWERED NAMES</div></div>
+    </div>
+  </div>
+
+  <!-- ═══ PROFILE ═══ -->
+  <div id="tab-profile" class="tp">
+    <div class="panel">
+      <div class="slbl" data-i18n="profile_lbl">Identity Card</div>
+      <div class="sttl" data-i18n="profile_ttl">Build your shareable gamer profile</div>
+      <div class="pform">
+        <div><div class="flbl" data-i18n="pf_name">Display Name</div><input id="pnm" class="inp inp-sm" value="Shadow" oninput="uC()"></div>
+        <div><div class="flbl" data-i18n="pf_style">Name Style</div><select id="pst" class="sel" onchange="uC()"><option value="plain" data-i18n="style_plain">Plain</option><option value="boldcursive" data-i18n="style_boldcursive">Bold Cursive</option><option value="gothic" data-i18n="style_gothic">Gothic Fraktur</option><option value="boldsans" data-i18n="style_boldsans">Bold Sans</option><option value="double" data-i18n="style_double">Double Struck</option></select></div>
+        <div><div class="flbl" data-i18n="pf_game">Game</div><select id="pgm" class="sel" onchange="uC()"><option>Free Fire</option><option>PUBG / BGMI</option><option>Roblox</option><option>Minecraft</option><option>Fortnite</option><option>Valorant</option><option>COD Mobile</option></select></div>
+        <div><div class="flbl" data-i18n="pf_rank">Rank</div><select id="prk" class="sel" onchange="uC()"><option>GOD-TIER</option><option>Grandmaster</option><option>Heroic</option><option>Diamond</option><option>Platinum</option><option>Gold</option><option>Legendary</option></select></div>
+        <div><div class="flbl" data-i18n="pf_kd">K/D Ratio</div><input id="pkd" class="inp inp-sm" value="8.4" oninput="uC()"></div>
+        <div><div class="flbl" data-i18n="pf_wins">Total Wins</div><input id="pwn" class="inp inp-sm" value="1,337" oninput="uC()"></div>
+        <div><div class="flbl" data-i18n="pf_hs">Headshot %</div><input id="phs" class="inp inp-sm" value="71%" oninput="uC()"></div>
+        <div><div class="flbl" data-i18n="pf_emoji">Avatar Emoji</div><input id="pem" class="inp inp-sm" value="☠" oninput="uC()"></div>
+        <div><div class="flbl" data-i18n="pf_tagline">Tagline</div><input id="ptl" class="inp inp-sm" value="No mercy. No retreat." oninput="uC()"></div>
+        <div><div class="flbl" data-i18n="pf_clan">Clan Tag</div><input id="pcl" class="inp inp-sm" value="[ELITE]" oninput="uC()"></div>
+      </div>
+      <div class="pcw">
+        <div class="pc">
+          <div class="pch">
+            <div class="pcav" id="pavEl">☠</div>
+            <div>
+              <div class="pcnm" id="pnmEl">Shadow</div>
+              <div class="pcgt" id="pgtEl">☆ Free Fire · [ELITE]</div>
+              <div class="pctl" id="ptlEl">No mercy. No retreat.</div>
+            </div>
+          </div>
+          <div class="pcst">
+            <div class="pcs"><div class="pcsv" id="pkdEl">8.4</div><div class="pcsk" data-i18n="stat_kd">K/D</div></div>
+            <div class="pcs"><div class="pcsv" id="pwnEl">1,337</div><div class="pcsk" data-i18n="stat_wins">Wins</div></div>
+            <div class="pcs"><div class="pcsv" id="phsEl">71%</div><div class="pcsk" data-i18n="stat_hs">Headshots</div></div>
+          </div>
+          <div class="pcb">
+            <span class="pb pb-c" id="prkEl">GOD-TIER</span>
+            <span class="pb pb-pk" id="pgmEl">Free Fire</span>
+            <span class="pb pb-am" data-i18n="badge_top">Top Player</span>
+            <span class="pb pb-p" data-i18n="badge_creator">Content Creator</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-c" onclick="cpCard()" data-i18n="btn_copy_card">Copy Card Text</button>
+        <button class="btn btn-g" onclick="shrCard()" data-i18n="btn_share">Share Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CLAN ═══ -->
+  <div id="tab-clan" class="tp">
+    <div class="panel">
+      <div class="slbl" data-i18n="clan_lbl">Squad / Clan</div>
+      <div class="sttl" data-i18n="clan_ttl">Build matching fancy names for your whole squad</div>
+      <div class="clr">
+        <input type="text" id="ctag" class="inp inp-sm" data-i18n-ph="clan_tag_ph" placeholder="Clan tag e.g. [ELITE]" style="flex:0 0 175px" maxlength="20">
+        <input type="text" id="cinp" class="inp inp-sm" data-i18n-ph="clan_member_ph" placeholder="Add member name…" style="flex:1" maxlength="20" onkeydown="if(event.key==='Enter')addMem()">
+        <button class="btn btn-c" onclick="addMem()" data-i18n="btn_add_member">Add Member</button>
+      </div>
+      <div class="clm" id="clmems"><span style="font-family:var(--fm);font-size:10px;color:var(--t3);letter-spacing:2px" data-i18n="clan_empty_hint">ADD MEMBERS ABOVE →</span></div>
+      <div class="opts" style="margin-bottom:16px">
+        <div class="og"><span class="olbl" data-i18n="clan_font">Squad Font</span>
+          <div class="ts">
+            <button class="tb on" id="csC" onclick="sCS('boldcursive',this)" data-i18n="font_cursive">Cursive</button>
+            <button class="tb" id="csG" onclick="sCS('gothic',this)" data-i18n="font_gothic">Gothic</button>
+            <button class="tb" id="csB" onclick="sCS('boldsans',this)" data-i18n="font_bold">Bold</button>
+            <button class="tb" id="csD" onclick="sCS('double',this)" data-i18n="font_double">Double</button>
+          </div>
+        </div>
+      </div>
+      <div class="co" id="clout"><div class="emp" style="grid-column:1/-1" data-i18n="clan_output_empty">ADD MEMBERS TO SEE SQUAD NAMES</div></div>
+    </div>
+  </div>
+
+  <!-- ═══ BATTLE ═══ -->
+  <div id="tab-battle" class="tp">
+    <div class="panel">
+      <div class="slbl" data-i18n="battle_lbl">Name Battle Arena</div>
+      <div class="sttl" data-i18n="battle_ttl">Vote for the best gamer name</div>
+      <div class="bsetup">
+        <div><div class="flbl" data-i18n="battle_nameA">Name A</div><input type="text" id="btA" class="inp inp-sm" value="꧁☠Shadow☠꧂" maxlength="40"></div>
+        <div class="vsb"><div class="vsci">VS</div></div>
+        <div><div class="flbl" data-i18n="battle_nameB">Name B</div><input type="text" id="btB" class="inp inp-sm" value="★彡GhostKing彡★" maxlength="40"></div>
+      </div>
+      <div class="bctrl">
+        <button class="btn btn-pk" onclick="stBattle()" data-i18n="btn_start_battle">⚔ Start Battle</button>
+        <button class="btn btn-g btn-sm" onclick="rndBattle()" data-i18n="btn_random_battle">🎲 Random Names</button>
+        <button class="btn btn-g btn-sm" onclick="rstBattle()" data-i18n="btn_reset">Reset Votes</button>
+      </div>
+      <div class="barena">
+        <div class="bac bl" id="baL"><div class="banm" id="bnA">꧁☠Shadow☠꧂</div><div class="bast" id="bsA">Custom Frame</div><div class="bav" id="bvA">0</div><div class="bap" id="bpA">0%</div><div class="bbar"><div class="bbarf" id="bbA" style="width:50%"></div></div><button class="vbtn vbl" id="vbA" onclick="vote('A')" data-i18n="btn_vote">▲ VOTE THIS NAME</button></div>
+        <div class="bac br" id="baR"><div class="banm" id="bnB">★彡GhostKing彡★</div><div class="bast" id="bsB">Star Frame</div><div class="bav" id="bvB">0</div><div class="bap" id="bpB">0%</div><div class="bbar"><div class="bbarf" id="bbB" style="width:50%"></div></div><button class="vbtn vbr" id="vbB" onclick="vote('B')" data-i18n="btn_vote">▲ VOTE THIS NAME</button></div>
+      </div>
+      <div id="vmsg" style="display:none" class="vmsg"></div>
+      <div class="bh"><div class="slbl" style="margin-bottom:9px" data-i18n="battle_history">Battle History</div><div id="bhist"><div class="emp" data-i18n="battle_no_history">NO BATTLES YET — START ONE ABOVE</div></div></div>
+    </div>
+  </div>
+
+  <!-- ═══ FAVORITES ═══ -->
+  <div id="tab-favs" class="tp">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:9px">
+        <div><div class="slbl" data-i18n="favs_lbl">Saved Names</div><div class="sttl" style="margin-bottom:0" data-i18n="favs_ttl">Your favorite creations</div></div>
+        <button class="btn btn-dr btn-sm" onclick="clrFavs()" data-i18n="btn_clear_all">Clear All</button>
+      </div>
+      <div id="fvsct"><div class="emp" data-i18n="favs_empty">NO FAVORITES YET · STAR ANY NAME FROM THE STYLES TAB</div></div>
+    </div>
+  </div>
+
+  <div class="sbar">
+    <div class="surl">nameforge.netlify.app<span id="shp"></span></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="lang-indicator" id="langIndicator">🌐 EN</span>
+      <button class="btn btn-g btn-sm" onclick="cpShr()" data-i18n="btn_copy_link">Copy Link</button>
+    </div>
+  </div>
+</div>
+
+<footer><div class="w"><div class="foot">NAMEFORGE · <span data-i18n="footer_txt">Built for gamers with ♥</span> · <a href="https://github.com" target="_blank">GitHub</a> · <a href="https://netlify.com" target="_blank">Netlify</a></div></div></footer>
+<div class="toast" id="tst"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// I18N TRANSLATIONS
+// ══════════════════════════════════════════════════════════
+const LANGS = {
+  en:{flag:'🇬🇧',code:'EN',dir:'ltr',name:'English',
+    tab_styles:'Styles',tab_frames:'Frames',tab_ai:'AI Names',tab_profile:'Profile Card',tab_clan:'Clan Builder',tab_battle:'Name Battle',tab_favs:'Favorites',
+    input_placeholder:'Enter your gamer tag…',btn_clear:'Clear',btn_random:'Random',opt_case:'Case',case_orig:'Orig',opt_space:'Space',space_normal:'Normal',
+    frames_lbl:'Gamer Frames',frames_ttl:'Surround your name with iconic borders',btn_copy_frame:'Copy Frame',btn_copy_all:'Copy All Frames',
+    ai_title:'AI Name Generator',ai_sub:'Powered by Claude · Unique names for your exact style',ai_vibe:'Vibe',ai_game:'Game',ai_length:'Length',ai_keyword:'Keyword (optional)',kw_placeholder:'fire, shadow, ghost…',btn_generate:'⚡ Generate 12 Names',ai_empty:'HIT GENERATE TO CREATE UNIQUE AI-POWERED NAMES',
+    vibe_dark:'Dark & Mysterious',vibe_fire:'Fire & Aggression',vibe_ghost:'Ghost / Stealth',vibe_dragon:'Dragon / Mythical',vibe_cyber:'Cyber / Tech',vibe_god:'God-tier / OP',vibe_cute:'Cute & Savage',vibe_military:'Military / Tactical',
+    len_short:'Short (4-7 chars)',len_medium:'Medium (8-12 chars)',len_fancy:'Fancy Unicode',len_symbol:'Symbol-heavy',len_word:'Word combo',game_any:'Any Game',
+    profile_lbl:'Identity Card',profile_ttl:'Build your shareable gamer profile',
+    pf_name:'Display Name',pf_style:'Name Style',pf_game:'Game',pf_rank:'Rank',pf_kd:'K/D Ratio',pf_wins:'Total Wins',pf_hs:'Headshot %',pf_emoji:'Avatar Emoji',pf_tagline:'Tagline',pf_clan:'Clan Tag',
+    style_plain:'Plain',style_boldcursive:'Bold Cursive',style_gothic:'Gothic Fraktur',style_boldsans:'Bold Sans',style_double:'Double Struck',
+    stat_kd:'K/D',stat_wins:'Wins',stat_hs:'Headshots',badge_top:'Top Player',badge_creator:'Content Creator',
+    btn_copy_card:'Copy Card Text',btn_share:'Share Link',
+    clan_lbl:'Squad / Clan',clan_ttl:'Build matching fancy names for your whole squad',clan_tag_ph:'Clan tag e.g. [ELITE]',clan_member_ph:'Add member name…',btn_add_member:'Add Member',clan_empty_hint:'ADD MEMBERS ABOVE →',clan_font:'Squad Font',font_cursive:'Cursive',font_gothic:'Gothic',font_bold:'Bold',font_double:'Double',clan_output_empty:'ADD MEMBERS TO SEE SQUAD NAMES',
+    battle_lbl:'Name Battle Arena',battle_ttl:'Vote for the best gamer name',battle_nameA:'Name A',battle_nameB:'Name B',btn_start_battle:'⚔ Start Battle',btn_random_battle:'🎲 Random Names',btn_reset:'Reset Votes',btn_vote:'▲ VOTE THIS NAME',battle_history:'Battle History',battle_no_history:'NO BATTLES YET — START ONE ABOVE',voted_msg:'✓ VOTE CAST — RESULT UPDATED',
+    favs_lbl:'Saved Names',favs_ttl:'Your favorite creations',btn_clear_all:'Clear All',favs_empty:'NO FAVORITES YET · STAR ANY NAME FROM THE STYLES TAB',
+    btn_copy_link:'Copy Link',footer_txt:'Built for gamers with ♥',header_sub:'Ultimate Gamer Identity System',game_mode:'GAME MODE',copied:'Copied!',saved:'⭐ Saved!',already_saved:'Already saved!',already_voted:'Already voted!',link_copied:'Share link copied!',all_copied:'All frames copied!',battle_started:'Battle started — vote now!',votes_reset:'Votes reset!',sent_to_battle:'Name sent to Battle!',name_applied:'Name applied → Styles tab',
+    role_0:'Commander',role_1:'Lieutenant',role_2:'Sniper',role_3:'Assault',role_4:'Support',role_5:'Scout',role_6:'Medic',role_7:'Demolisher',role_8:'Recon',role_9:'Ghost',
+    sym_gaming:'Gaming',sym_stars:'Stars',sym_crowns:'Crowns',sym_nature:'Nature',sym_borders:'Borders',sym_glitch:'Glitch',sym_arabic:'Arabic',
+  },
+  ar:{flag:'🇸🇦',code:'AR',dir:'rtl',name:'Arabic',
+    tab_styles:'الأنماط',tab_frames:'الإطارات',tab_ai:'أسماء AI',tab_profile:'بطاقة الملف',tab_clan:'بناء الفريق',tab_battle:'معركة الأسماء',tab_favs:'المفضلة',
+    input_placeholder:'أدخل اسم اللاعب…',btn_clear:'مسح',btn_random:'عشوائي',opt_case:'الحالة',case_orig:'الأصل',opt_space:'مسافة',space_normal:'عادي',
+    frames_lbl:'إطارات اللاعبين',frames_ttl:'احط اسمك بحدود أسطورية',btn_copy_frame:'نسخ الإطار',btn_copy_all:'نسخ كل الإطارات',
+    ai_title:'مولد أسماء AI',ai_sub:'مدعوم بـ Claude · أسماء فريدة لأسلوبك',ai_vibe:'الجو',ai_game:'اللعبة',ai_length:'الطول',ai_keyword:'كلمة مفتاحية (اختياري)',kw_placeholder:'نار، ظل، شبح…',btn_generate:'⚡ توليد 12 اسم',ai_empty:'اضغط توليد لإنشاء أسماء AI فريدة',
+    vibe_dark:'مظلم وغامض',vibe_fire:'نار وعدوانية',vibe_ghost:'شبح / تخفي',vibe_dragon:'تنين / أسطوري',vibe_cyber:'سيبر / تقني',vibe_god:'إله / OP',vibe_cute:'لطيف وشرس',vibe_military:'عسكري / تكتيكي',
+    len_short:'قصير (4-7)',len_medium:'متوسط (8-12)',len_fancy:'يونيكود خيالي',len_symbol:'رموز كثيرة',len_word:'تركيب كلمات',game_any:'أي لعبة',
+    profile_lbl:'بطاقة الهوية',profile_ttl:'أنشئ ملفك الشخصي',
+    pf_name:'الاسم المعروض',pf_style:'نمط الاسم',pf_game:'اللعبة',pf_rank:'الرتبة',pf_kd:'نسبة K/D',pf_wins:'إجمالي الانتصارات',pf_hs:'نسبة الهيدشوت',pf_emoji:'رمز الصورة',pf_tagline:'الشعار',pf_clan:'وسم الفريق',
+    style_plain:'عادي',style_boldcursive:'مائل عريض',style_gothic:'قوطي',style_boldsans:'بولد',style_double:'مزدوج',
+    stat_kd:'K/D',stat_wins:'انتصارات',stat_hs:'هيدشوت',badge_top:'أفضل لاعب',badge_creator:'صانع محتوى',
+    btn_copy_card:'نسخ نص البطاقة',btn_share:'مشاركة الرابط',
+    clan_lbl:'الفريق',clan_ttl:'أنشئ أسماء مميزة للفريق كامل',clan_tag_ph:'وسم مثل [ELITE]',clan_member_ph:'أضف اسم عضو…',btn_add_member:'إضافة عضو',clan_empty_hint:'أضف أعضاء ↑',clan_font:'خط الفريق',font_cursive:'مائل',font_gothic:'قوطي',font_bold:'عريض',font_double:'مزدوج',clan_output_empty:'أضف أعضاء لرؤية أسماء الفريق',
+    battle_lbl:'ساحة معركة الأسماء',battle_ttl:'صوّت لأفضل اسم لاعب',battle_nameA:'الاسم أ',battle_nameB:'الاسم ب',btn_start_battle:'⚔ ابدأ المعركة',btn_random_battle:'🎲 أسماء عشوائية',btn_reset:'إعادة التصويت',btn_vote:'▲ صوّت لهذا',battle_history:'سجل المعارك',battle_no_history:'لا معارك بعد — ابدأ الآن',voted_msg:'✓ تم التصويت — تم تحديث النتيجة',
+    favs_lbl:'الأسماء المحفوظة',favs_ttl:'إبداعاتك المفضلة',btn_clear_all:'مسح الكل',favs_empty:'لا مفضلات بعد · نجّم أي اسم من تبويب الأنماط',
+    btn_copy_link:'نسخ الرابط',footer_txt:'صُنع للاعبين بـ ♥',header_sub:'نظام هوية اللاعبين المتكامل',game_mode:'وضع اللعبة',copied:'تم النسخ!',saved:'⭐ تم الحفظ!',already_saved:'محفوظ مسبقاً!',already_voted:'صوّتت مسبقاً!',link_copied:'تم نسخ رابط المشاركة!',all_copied:'تم نسخ كل الإطارات!',battle_started:'المعركة بدأت — صوّت الآن!',votes_reset:'تم إعادة التصويت!',sent_to_battle:'الاسم أُرسل للمعركة!',name_applied:'تم تطبيق الاسم',
+    role_0:'القائد',role_1:'النائب',role_2:'القناص',role_3:'الهجوم',role_4:'الدعم',role_5:'الكشاف',role_6:'الطبيب',role_7:'المدمر',role_8:'الاستطلاع',role_9:'الشبح',
+    sym_gaming:'ألعاب',sym_stars:'نجوم',sym_crowns:'تيجان',sym_nature:'طبيعة',sym_borders:'حدود',sym_glitch:'غليتش',sym_arabic:'عربي',
+  },
+  fr:{flag:'🇫🇷',code:'FR',dir:'ltr',name:'Français',
+    tab_styles:'Styles',tab_frames:'Cadres',tab_ai:'Noms IA',tab_profile:'Carte Profil',tab_clan:'Clan',tab_battle:'Battle de Noms',tab_favs:'Favoris',
+    input_placeholder:'Entrez votre pseudo…',btn_clear:'Effacer',btn_random:'Aléatoire',opt_case:'Casse',case_orig:'Orig',opt_space:'Espace',space_normal:'Normal',
+    frames_lbl:'Cadres Gamer',frames_ttl:'Entourez votre nom de bordures iconiques',btn_copy_frame:'Copier le Cadre',btn_copy_all:'Copier Tout',
+    ai_title:'Générateur de Noms IA',ai_sub:'Propulsé par Claude · Noms uniques pour votre style',ai_vibe:'Ambiance',ai_game:'Jeu',ai_length:'Longueur',ai_keyword:'Mot-clé (optionnel)',kw_placeholder:'feu, ombre, fantôme…',btn_generate:'⚡ Générer 12 Noms',ai_empty:'CLIQUEZ GÉNÉRER POUR CRÉER DES NOMS UNIQUES',
+    vibe_dark:'Sombre & Mystérieux',vibe_fire:'Feu & Agressivité',vibe_ghost:'Fantôme / Discret',vibe_dragon:'Dragon / Mythique',vibe_cyber:'Cyber / Tech',vibe_god:'God-tier / OP',vibe_cute:'Mignon & Sauvage',vibe_military:'Militaire / Tactique',
+    len_short:'Court (4-7 car.)',len_medium:'Moyen (8-12 car.)',len_fancy:'Unicode Fantaisie',len_symbol:'Riche en symboles',len_word:'Combo de mots',game_any:'Tous les jeux',
+    profile_lbl:'Carte d\'Identité',profile_ttl:'Créez votre profil gamer partageable',
+    pf_name:'Nom d\'affichage',pf_style:'Style du nom',pf_game:'Jeu',pf_rank:'Rang',pf_kd:'Ratio K/D',pf_wins:'Total victoires',pf_hs:'% Headshots',pf_emoji:'Emoji avatar',pf_tagline:'Slogan',pf_clan:'Tag clan',
+    style_plain:'Normal',style_boldcursive:'Cursive Gras',style_gothic:'Gothique',style_boldsans:'Sans Gras',style_double:'Double',
+    stat_kd:'K/D',stat_wins:'Victoires',stat_hs:'Headshots',badge_top:'Meilleur Joueur',badge_creator:'Créateur',
+    btn_copy_card:'Copier la Carte',btn_share:'Partager le Lien',
+    clan_lbl:'Escouade / Clan',clan_ttl:'Créez des noms assortis pour toute l\'équipe',clan_tag_ph:'Tag clan ex: [ELITE]',clan_member_ph:'Ajouter un membre…',btn_add_member:'Ajouter',clan_empty_hint:'AJOUTEZ DES MEMBRES CI-DESSUS →',clan_font:'Police Escouade',font_cursive:'Cursive',font_gothic:'Gothique',font_bold:'Gras',font_double:'Double',clan_output_empty:'AJOUTEZ DES MEMBRES POUR VOIR LES NOMS',
+    battle_lbl:'Arène de Battle',battle_ttl:'Votez pour le meilleur pseudo gamer',battle_nameA:'Nom A',battle_nameB:'Nom B',btn_start_battle:'⚔ Commencer',btn_random_battle:'🎲 Noms Aléatoires',btn_reset:'Réinitialiser',btn_vote:'▲ VOTER',battle_history:'Historique',battle_no_history:'PAS DE BATTLE — COMMENCEZ EN HAUT',voted_msg:'✓ VOTE ENREGISTRÉ',
+    favs_lbl:'Noms Sauvegardés',favs_ttl:'Vos créations favorites',btn_clear_all:'Tout Effacer',favs_empty:'PAS DE FAVORIS · ÉTOILEZ UN NOM DANS STYLES',
+    btn_copy_link:'Copier le Lien',footer_txt:'Fait pour les gamers avec ♥',header_sub:'Système d\'identité gamer ultime',game_mode:'MODE JEU',copied:'Copié!',saved:'⭐ Sauvegardé!',already_saved:'Déjà sauvegardé!',already_voted:'Déjà voté!',link_copied:'Lien copié!',all_copied:'Tous les cadres copiés!',battle_started:'Battle lancée — votez!',votes_reset:'Votes réinitialisés!',sent_to_battle:'Nom envoyé en battle!',name_applied:'Nom appliqué',
+    role_0:'Commandant',role_1:'Lieutenant',role_2:'Sniper',role_3:'Assaut',role_4:'Support',role_5:'Éclaireur',role_6:'Médecin',role_7:'Démolisseur',role_8:'Reconnaissance',role_9:'Fantôme',
+    sym_gaming:'Jeu',sym_stars:'Étoiles',sym_crowns:'Couronnes',sym_nature:'Nature',sym_borders:'Bordures',sym_glitch:'Glitch',sym_arabic:'Arabe',
+  },
+  es:{flag:'🇪🇸',code:'ES',dir:'ltr',name:'Español',
+    tab_styles:'Estilos',tab_frames:'Marcos',tab_ai:'Nombres IA',tab_profile:'Tarjeta Perfil',tab_clan:'Constructor Clan',tab_battle:'Batalla de Nombres',tab_favs:'Favoritos',
+    input_placeholder:'Ingresa tu nombre gamer…',btn_clear:'Limpiar',btn_random:'Aleatorio',opt_case:'Caso',case_orig:'Orig',opt_space:'Espacio',space_normal:'Normal',
+    frames_lbl:'Marcos Gamer',frames_ttl:'Rodea tu nombre con bordes icónicos',btn_copy_frame:'Copiar Marco',btn_copy_all:'Copiar Todos',
+    ai_title:'Generador de Nombres IA',ai_sub:'Impulsado por Claude · Nombres únicos para tu estilo',ai_vibe:'Ambiente',ai_game:'Juego',ai_length:'Longitud',ai_keyword:'Palabra clave (opcional)',kw_placeholder:'fuego, sombra, fantasma…',btn_generate:'⚡ Generar 12 Nombres',ai_empty:'PRESIONA GENERAR PARA CREAR NOMBRES ÚNICOS',
+    vibe_dark:'Oscuro y Misterioso',vibe_fire:'Fuego y Agresión',vibe_ghost:'Fantasma / Sigilo',vibe_dragon:'Dragón / Mítico',vibe_cyber:'Cyber / Tech',vibe_god:'God-tier / OP',vibe_cute:'Tierno y Salvaje',vibe_military:'Militar / Táctico',
+    len_short:'Corto (4-7 chars)',len_medium:'Medio (8-12 chars)',len_fancy:'Unicode Elegante',len_symbol:'Muchos símbolos',len_word:'Combo de palabras',game_any:'Cualquier Juego',
+    profile_lbl:'Tarjeta de Identidad',profile_ttl:'Crea tu perfil gamer compartible',
+    pf_name:'Nombre visible',pf_style:'Estilo de nombre',pf_game:'Juego',pf_rank:'Rango',pf_kd:'Ratio K/D',pf_wins:'Victorias totales',pf_hs:'% Headshots',pf_emoji:'Emoji avatar',pf_tagline:'Lema',pf_clan:'Tag clan',
+    style_plain:'Normal',style_boldcursive:'Cursiva Negrita',style_gothic:'Gótico',style_boldsans:'Sans Negrita',style_double:'Doble',
+    stat_kd:'K/D',stat_wins:'Victorias',stat_hs:'Headshots',badge_top:'Mejor Jugador',badge_creator:'Creador',
+    btn_copy_card:'Copiar Tarjeta',btn_share:'Compartir Enlace',
+    clan_lbl:'Escuadra / Clan',clan_ttl:'Crea nombres iguales para todo el clan',clan_tag_ph:'Tag clan ej: [ELITE]',clan_member_ph:'Agregar miembro…',btn_add_member:'Agregar',clan_empty_hint:'AGREGA MIEMBROS ARRIBA →',clan_font:'Fuente Escuadra',font_cursive:'Cursiva',font_gothic:'Gótico',font_bold:'Negrita',font_double:'Doble',clan_output_empty:'AGREGA MIEMBROS PARA VER NOMBRES',
+    battle_lbl:'Arena de Batalla',battle_ttl:'Vota por el mejor nombre gamer',battle_nameA:'Nombre A',battle_nameB:'Nombre B',btn_start_battle:'⚔ Iniciar Batalla',btn_random_battle:'🎲 Nombres Aleatorios',btn_reset:'Reiniciar Votos',btn_vote:'▲ VOTAR',battle_history:'Historial',battle_no_history:'SIN BATALLAS — EMPIEZA ARRIBA',voted_msg:'✓ VOTO REGISTRADO',
+    favs_lbl:'Nombres Guardados',favs_ttl:'Tus creaciones favoritas',btn_clear_all:'Limpiar Todo',favs_empty:'SIN FAVORITOS · PON ESTRELLA EN ESTILOS',
+    btn_copy_link:'Copiar Enlace',footer_txt:'Hecho para gamers con ♥',header_sub:'Sistema de identidad gamer definitivo',game_mode:'MODO JUEGO',copied:'¡Copiado!',saved:'⭐ ¡Guardado!',already_saved:'¡Ya guardado!',already_voted:'¡Ya votaste!',link_copied:'¡Enlace copiado!',all_copied:'¡Todos los marcos copiados!',battle_started:'¡Batalla iniciada — vota ya!',votes_reset:'¡Votos reiniciados!',sent_to_battle:'¡Nombre enviado a batalla!',name_applied:'Nombre aplicado',
+    role_0:'Comandante',role_1:'Teniente',role_2:'Francotirador',role_3:'Asalto',role_4:'Soporte',role_5:'Explorador',role_6:'Médico',role_7:'Demoledor',role_8:'Reconocimiento',role_9:'Fantasma',
+    sym_gaming:'Juegos',sym_stars:'Estrellas',sym_crowns:'Coronas',sym_nature:'Naturaleza',sym_borders:'Bordes',sym_glitch:'Glitch',sym_arabic:'Árabe',
+  },
+  pt:{flag:'🇧🇷',code:'PT',dir:'ltr',name:'Português',
+    tab_styles:'Estilos',tab_frames:'Molduras',tab_ai:'Nomes IA',tab_profile:'Cartão Perfil',tab_clan:'Clã',tab_battle:'Batalha de Nomes',tab_favs:'Favoritos',
+    input_placeholder:'Digite seu nick gamer…',btn_clear:'Limpar',btn_random:'Aleatório',opt_case:'Caixa',case_orig:'Orig',opt_space:'Espaço',space_normal:'Normal',
+    frames_lbl:'Molduras Gamer',frames_ttl:'Cerque seu nome com bordas icônicas',btn_copy_frame:'Copiar Moldura',btn_copy_all:'Copiar Todas',
+    ai_title:'Gerador de Nomes IA',ai_sub:'Alimentado pelo Claude · Nomes únicos para seu estilo',ai_vibe:'Vibe',ai_game:'Jogo',ai_length:'Tamanho',ai_keyword:'Palavra-chave (opcional)',kw_placeholder:'fogo, sombra, fantasma…',btn_generate:'⚡ Gerar 12 Nomes',ai_empty:'CLIQUE GERAR PARA CRIAR NOMES ÚNICOS',
+    vibe_dark:'Sombrio & Misterioso',vibe_fire:'Fogo & Agressão',vibe_ghost:'Fantasma / Furtivo',vibe_dragon:'Dragão / Mítico',vibe_cyber:'Cyber / Tech',vibe_god:'God-tier / OP',vibe_cute:'Fofo & Selvagem',vibe_military:'Militar / Tático',
+    len_short:'Curto (4-7 chars)',len_medium:'Médio (8-12 chars)',len_fancy:'Unicode Elegante',len_symbol:'Muitos símbolos',len_word:'Combo de palavras',game_any:'Qualquer Jogo',
+    profile_lbl:'Cartão de Identidade',profile_ttl:'Crie seu perfil gamer compartilhável',
+    pf_name:'Nome exibido',pf_style:'Estilo do nome',pf_game:'Jogo',pf_rank:'Rank',pf_kd:'Ratio K/D',pf_wins:'Total vitórias',pf_hs:'% Headshots',pf_emoji:'Emoji avatar',pf_tagline:'Slogan',pf_clan:'Tag clã',
+    style_plain:'Normal',style_boldcursive:'Cursivo Negrito',style_gothic:'Gótico',style_boldsans:'Sans Negrito',style_double:'Duplo',
+    stat_kd:'K/D',stat_wins:'Vitórias',stat_hs:'Headshots',badge_top:'Melhor Jogador',badge_creator:'Criador',
+    btn_copy_card:'Copiar Cartão',btn_share:'Compartilhar Link',
+    clan_lbl:'Esquadrão / Clã',clan_ttl:'Crie nomes combinando para todo o clã',clan_tag_ph:'Tag ex: [ELITE]',clan_member_ph:'Adicionar membro…',btn_add_member:'Adicionar',clan_empty_hint:'ADICIONE MEMBROS ACIMA →',clan_font:'Fonte Esquadrão',font_cursive:'Cursivo',font_gothic:'Gótico',font_bold:'Negrito',font_double:'Duplo',clan_output_empty:'ADICIONE MEMBROS PARA VER NOMES',
+    battle_lbl:'Arena de Batalha',battle_ttl:'Vote no melhor nome gamer',battle_nameA:'Nome A',battle_nameB:'Nome B',btn_start_battle:'⚔ Iniciar Batalha',btn_random_battle:'🎲 Nomes Aleatórios',btn_reset:'Redefinir Votos',btn_vote:'▲ VOTAR',battle_history:'Histórico',battle_no_history:'SEM BATALHAS — COMECE ACIMA',voted_msg:'✓ VOTO REGISTRADO',
+    favs_lbl:'Nomes Salvos',favs_ttl:'Suas criações favoritas',btn_clear_all:'Limpar Tudo',favs_empty:'SEM FAVORITOS · MARQUE UM NOME COM ESTRELA',
+    btn_copy_link:'Copiar Link',footer_txt:'Feito para gamers com ♥',header_sub:'Sistema de identidade gamer definitivo',game_mode:'MODO JOGO',copied:'Copiado!',saved:'⭐ Salvo!',already_saved:'Já salvo!',already_voted:'Já votou!',link_copied:'Link copiado!',all_copied:'Todas as molduras copiadas!',battle_started:'Batalha iniciada — vote agora!',votes_reset:'Votos redefinidos!',sent_to_battle:'Nome enviado para batalha!',name_applied:'Nome aplicado',
+    role_0:'Comandante',role_1:'Tenente',role_2:'Atirador',role_3:'Assalto',role_4:'Suporte',role_5:'Batedor',role_6:'Médico',role_7:'Demolidor',role_8:'Reconhecimento',role_9:'Fantasma',
+    sym_gaming:'Jogos',sym_stars:'Estrelas',sym_crowns:'Coroas',sym_nature:'Natureza',sym_borders:'Bordas',sym_glitch:'Glitch',sym_arabic:'Árabe',
+  },
+  hi:{flag:'🇮🇳',code:'HI',dir:'ltr',name:'हिन्दी',
+    tab_styles:'स्टाइल',tab_frames:'फ्रेम',tab_ai:'AI नाम',tab_profile:'प्रोफाइल कार्ड',tab_clan:'क्लान बिल्डर',tab_battle:'नाम युद्ध',tab_favs:'पसंदीदा',
+    input_placeholder:'गेमर टैग डालें…',btn_clear:'साफ़ करें',btn_random:'रैंडम',opt_case:'केस',case_orig:'मूल',opt_space:'स्पेस',space_normal:'सामान्य',
+    frames_lbl:'गेमर फ्रेम',frames_ttl:'अपने नाम को शानदार बॉर्डर से घेरें',btn_copy_frame:'फ्रेम कॉपी करें',btn_copy_all:'सभी फ्रेम कॉपी करें',
+    ai_title:'AI नाम जेनरेटर',ai_sub:'Claude द्वारा संचालित · आपके अंदाज के लिए अनोखे नाम',ai_vibe:'वाइब',ai_game:'गेम',ai_length:'लंबाई',ai_keyword:'कीवर्ड (वैकल्पिक)',kw_placeholder:'आग, छाया, भूत…',btn_generate:'⚡ 12 नाम बनाएं',ai_empty:'जेनरेट दबाएं और AI नाम पाएं',
+    vibe_dark:'अंधेरा और रहस्यमय',vibe_fire:'आग और आक्रामकता',vibe_ghost:'भूत / स्टेल्थ',vibe_dragon:'ड्रैगन / पौराणिक',vibe_cyber:'साइबर / टेक',vibe_god:'गॉड-टियर / OP',vibe_cute:'क्यूट और सैवेज',vibe_military:'मिलिट्री / टैक्टिकल',
+    len_short:'छोटा (4-7)',len_medium:'मध्यम (8-12)',len_fancy:'फैंसी यूनिकोड',len_symbol:'सिंबल वाला',len_word:'शब्द कॉम्बो',game_any:'कोई भी गेम',
+    profile_lbl:'पहचान पत्र',profile_ttl:'अपना शेयरेबल गेमर प्रोफाइल बनाएं',
+    pf_name:'दिखाने वाला नाम',pf_style:'नाम का स्टाइल',pf_game:'गेम',pf_rank:'रैंक',pf_kd:'K/D अनुपात',pf_wins:'कुल जीत',pf_hs:'हेडशॉट %',pf_emoji:'अवतार इमोजी',pf_tagline:'टैगलाइन',pf_clan:'क्लान टैग',
+    style_plain:'सामान्य',style_boldcursive:'बोल्ड कर्सिव',style_gothic:'गोथिक',style_boldsans:'बोल्ड सैन्स',style_double:'डबल स्ट्रक',
+    stat_kd:'K/D',stat_wins:'जीत',stat_hs:'हेडशॉट',badge_top:'टॉप खिलाड़ी',badge_creator:'कंटेंट क्रिएटर',
+    btn_copy_card:'कार्ड टेक्स्ट कॉपी करें',btn_share:'लिंक शेयर करें',
+    clan_lbl:'स्क्वाड / क्लान',clan_ttl:'पूरी टीम के लिए मैचिंग नाम बनाएं',clan_tag_ph:'क्लान टैग जैसे [ELITE]',clan_member_ph:'सदस्य का नाम जोड़ें…',btn_add_member:'सदस्य जोड़ें',clan_empty_hint:'ऊपर सदस्य जोड़ें →',clan_font:'स्क्वाड फॉन्ट',font_cursive:'कर्सिव',font_gothic:'गोथिक',font_bold:'बोल्ड',font_double:'डबल',clan_output_empty:'सदस्य जोड़ें और नाम देखें',
+    battle_lbl:'नाम युद्ध अखाड़ा',battle_ttl:'सबसे अच्छे गेमर नाम को वोट दें',battle_nameA:'नाम A',battle_nameB:'नाम B',btn_start_battle:'⚔ युद्ध शुरू करें',btn_random_battle:'🎲 रैंडम नाम',btn_reset:'वोट रीसेट करें',btn_vote:'▲ इसे वोट दें',battle_history:'युद्ध का इतिहास',battle_no_history:'अभी कोई युद्ध नहीं — शुरू करें',voted_msg:'✓ वोट दर्ज हुआ',
+    favs_lbl:'सहेजे गए नाम',favs_ttl:'आपकी पसंदीदा रचनाएं',btn_clear_all:'सब मिटाएं',favs_empty:'कोई पसंदीदा नहीं · स्टाइल टैब से कोई नाम स्टार करें',
+    btn_copy_link:'लिंक कॉपी करें',footer_txt:'गेमर्स के लिए ♥ से बना',header_sub:'अल्टीमेट गेमर आइडेंटिटी सिस्टम',game_mode:'गेम मोड',copied:'कॉपी हो गया!',saved:'⭐ सेव हो गया!',already_saved:'पहले से सेव है!',already_voted:'पहले ही वोट दिया!',link_copied:'लिंक कॉपी हुआ!',all_copied:'सभी फ्रेम कॉपी हुए!',battle_started:'युद्ध शुरू — अभी वोट करें!',votes_reset:'वोट रीसेट हुए!',sent_to_battle:'नाम युद्ध में भेजा!',name_applied:'नाम लागू हुआ',
+    role_0:'कमांडर',role_1:'लेफ्टिनेंट',role_2:'स्नाइपर',role_3:'असॉल्ट',role_4:'सपोर्ट',role_5:'स्काउट',role_6:'मेडिक',role_7:'डेमोलिशर',role_8:'रेकॉन',role_9:'घोस्ट',
+    sym_gaming:'गेमिंग',sym_stars:'तारे',sym_crowns:'मुकुट',sym_nature:'प्रकृति',sym_borders:'बॉर्डर',sym_glitch:'ग्लिच',sym_arabic:'अरबी',
+  },
+  id:{flag:'🇮🇩',code:'ID',dir:'ltr',name:'Bahasa Indonesia',
+    tab_styles:'Gaya',tab_frames:'Bingkai',tab_ai:'Nama AI',tab_profile:'Kartu Profil',tab_clan:'Pembuat Klan',tab_battle:'Pertarungan Nama',tab_favs:'Favorit',
+    input_placeholder:'Masukkan nama gamer…',btn_clear:'Hapus',btn_random:'Acak',opt_case:'Huruf',case_orig:'Asli',opt_space:'Spasi',space_normal:'Normal',
+    frames_lbl:'Bingkai Gamer',frames_ttl:'Hiasi namamu dengan bingkai ikonik',btn_copy_frame:'Salin Bingkai',btn_copy_all:'Salin Semua',
+    ai_title:'Generator Nama AI',ai_sub:'Didukung Claude · Nama unik untuk gayamu',ai_vibe:'Suasana',ai_game:'Game',ai_length:'Panjang',ai_keyword:'Kata kunci (opsional)',kw_placeholder:'api, bayangan, hantu…',btn_generate:'⚡ Buat 12 Nama',ai_empty:'TEKAN BUAT UNTUK NAMA AI UNIK',
+    vibe_dark:'Gelap & Misterius',vibe_fire:'Api & Agresif',vibe_ghost:'Hantu / Siluman',vibe_dragon:'Naga / Mitis',vibe_cyber:'Cyber / Tech',vibe_god:'God-tier / OP',vibe_cute:'Imut & Liar',vibe_military:'Militer / Taktis',
+    len_short:'Pendek (4-7)',len_medium:'Sedang (8-12)',len_fancy:'Unicode Mewah',len_symbol:'Banyak simbol',len_word:'Kombinasi kata',game_any:'Semua Game',
+    profile_lbl:'Kartu Identitas',profile_ttl:'Buat profil gamer yang bisa dibagikan',
+    pf_name:'Nama tampilan',pf_style:'Gaya nama',pf_game:'Game',pf_rank:'Peringkat',pf_kd:'Rasio K/D',pf_wins:'Total menang',pf_hs:'% Headshot',pf_emoji:'Emoji avatar',pf_tagline:'Tagline',pf_clan:'Tag klan',
+    style_plain:'Biasa',style_boldcursive:'Kursif Tebal',style_gothic:'Gotik',style_boldsans:'Sans Tebal',style_double:'Ganda',
+    stat_kd:'K/D',stat_wins:'Menang',stat_hs:'Headshot',badge_top:'Pemain Terbaik',badge_creator:'Kreator',
+    btn_copy_card:'Salin Kartu',btn_share:'Bagikan Link',
+    clan_lbl:'Skuad / Klan',clan_ttl:'Buat nama serasi untuk seluruh klan',clan_tag_ph:'Tag klan mis: [ELITE]',clan_member_ph:'Tambah anggota…',btn_add_member:'Tambah',clan_empty_hint:'TAMBAHKAN ANGGOTA DI ATAS →',clan_font:'Font Skuad',font_cursive:'Kursif',font_gothic:'Gotik',font_bold:'Tebal',font_double:'Ganda',clan_output_empty:'TAMBAHKAN ANGGOTA UNTUK LIHAT NAMA',
+    battle_lbl:'Arena Pertarungan',battle_ttl:'Pilih nama gamer terbaik',battle_nameA:'Nama A',battle_nameB:'Nama B',btn_start_battle:'⚔ Mulai Pertarungan',btn_random_battle:'🎲 Nama Acak',btn_reset:'Reset Suara',btn_vote:'▲ PILIH INI',battle_history:'Riwayat',battle_no_history:'BELUM ADA PERTARUNGAN',voted_msg:'✓ SUARA TERCATAT',
+    favs_lbl:'Nama Tersimpan',favs_ttl:'Kreasi favoritmu',btn_clear_all:'Hapus Semua',favs_empty:'BELUM ADA FAVORIT · BINTANGI NAMA DI GAYA',
+    btn_copy_link:'Salin Link',footer_txt:'Dibuat untuk gamer dengan ♥',header_sub:'Sistem identitas gamer terbaik',game_mode:'MODE GAME',copied:'Disalin!',saved:'⭐ Tersimpan!',already_saved:'Sudah tersimpan!',already_voted:'Sudah memilih!',link_copied:'Link disalin!',all_copied:'Semua bingkai disalin!',battle_started:'Pertarungan dimulai — pilih sekarang!',votes_reset:'Suara direset!',sent_to_battle:'Nama dikirim ke pertarungan!',name_applied:'Nama diterapkan',
+    role_0:'Komandan',role_1:'Letnan',role_2:'Penembak Jitu',role_3:'Penyerbu',role_4:'Pendukung',role_5:'Pengintai',role_6:'Medis',role_7:'Penghancur',role_8:'Pengawas',role_9:'Hantu',
+    sym_gaming:'Gaming',sym_stars:'Bintang',sym_crowns:'Mahkota',sym_nature:'Alam',sym_borders:'Batas',sym_glitch:'Glitch',sym_arabic:'Arab',
+  },
+  tr:{flag:'🇹🇷',code:'TR',dir:'ltr',name:'Türkçe',
+    tab_styles:'Stiller',tab_frames:'Çerçeveler',tab_ai:'AI İsimleri',tab_profile:'Profil Kartı',tab_clan:'Klan Yapıcı',tab_battle:'İsim Savaşı',tab_favs:'Favoriler',
+    input_placeholder:'Oyuncu adını girin…',btn_clear:'Temizle',btn_random:'Rastgele',opt_case:'Harf',case_orig:'Orijinal',opt_space:'Boşluk',space_normal:'Normal',
+    frames_lbl:'Oyuncu Çerçeveleri',frames_ttl:'Adını ikonik kenarlıklarla çevir',btn_copy_frame:'Çerçeyi Kopyala',btn_copy_all:'Tümünü Kopyala',
+    ai_title:'AI İsim Üretici',ai_sub:'Claude tarafından destekleniyor · Tarzına özel isimler',ai_vibe:'Vibe',ai_game:'Oyun',ai_length:'Uzunluk',ai_keyword:'Anahtar kelime (isteğe bağlı)',kw_placeholder:'ateş, gölge, hayalet…',btn_generate:'⚡ 12 İsim Oluştur',ai_empty:'BENZERSİZ İSİMLER İÇİN OLUŞTUR\'A TIKLAYINc',
+    vibe_dark:'Karanlık ve Gizemli',vibe_fire:'Ateş ve Saldırganlık',vibe_ghost:'Hayalet / Gizli',vibe_dragon:'Ejderha / Efsanevi',vibe_cyber:'Cyber / Teknoloji',vibe_god:'Tanrı katı / OP',vibe_cute:'Sevimli ve Vahşi',vibe_military:'Askeri / Taktik',
+    len_short:'Kısa (4-7)',len_medium:'Orta (8-12)',len_fancy:'Süslü Unicode',len_symbol:'Sembol ağırlıklı',len_word:'Kelime kombosu',game_any:'Herhangi Oyun',
+    profile_lbl:'Kimlik Kartı',profile_ttl:'Paylaşılabilir oyuncu profilini oluştur',
+    pf_name:'Görünen ad',pf_style:'İsim stili',pf_game:'Oyun',pf_rank:'Rütbe',pf_kd:'K/D Oranı',pf_wins:'Toplam galibiyet',pf_hs:'Headshot %',pf_emoji:'Avatar emoji',pf_tagline:'Slogan',pf_clan:'Klan etiketi',
+    style_plain:'Normal',style_boldcursive:'Kalın Kursif',style_gothic:'Gotik',style_boldsans:'Kalın Sans',style_double:'Çift',
+    stat_kd:'K/D',stat_wins:'Galibiyet',stat_hs:'Headshot',badge_top:'En İyi Oyuncu',badge_creator:'İçerik Üretici',
+    btn_copy_card:'Kartı Kopyala',btn_share:'Bağlantı Paylaş',
+    clan_lbl:'Takım / Klan',clan_ttl:'Tüm klan için eşleşen isimler oluştur',clan_tag_ph:'Klan etiketi ör: [ELITE]',clan_member_ph:'Üye ekle…',btn_add_member:'Üye Ekle',clan_empty_hint:'YUKARI ÜYE EKLE →',clan_font:'Takım Fontu',font_cursive:'Kursif',font_gothic:'Gotik',font_bold:'Kalın',font_double:'Çift',clan_output_empty:'İSİMLERİ GÖRMEK İÇİN ÜYE EKLE',
+    battle_lbl:'İsim Savaş Arenası',battle_ttl:'En iyi oyuncu adına oy ver',battle_nameA:'İsim A',battle_nameB:'İsim B',btn_start_battle:'⚔ Savaşı Başlat',btn_random_battle:'🎲 Rastgele İsimler',btn_reset:'Oyları Sıfırla',btn_vote:'▲ BUNA OY VER',battle_history:'Savaş Geçmişi',battle_no_history:'HENÜZ SAVAŞ YOK',voted_msg:'✓ OYUNUZ KAYDEDİLDİ',
+    favs_lbl:'Kaydedilen İsimler',favs_ttl:'Favori yaratımların',btn_clear_all:'Tümünü Temizle',favs_empty:'HENÜz FAVORİ YOK · STİLLER\'DEN BİR İSME YILDIZ VER',
+    btn_copy_link:'Bağlantıyı Kopyala',footer_txt:'Oyuncular için ♥ ile yapıldı',header_sub:'Nihai Oyuncu Kimlik Sistemi',game_mode:'OYUN MODU',copied:'Kopyalandı!',saved:'⭐ Kaydedildi!',already_saved:'Zaten kaydedildi!',already_voted:'Zaten oy verdiniz!',link_copied:'Bağlantı kopyalandı!',all_copied:'Tüm çerçeveler kopyalandı!',battle_started:'Savaş başladı — şimdi oy verin!',votes_reset:'Oylar sıfırlandı!',sent_to_battle:'İsim savaşa gönderildi!',name_applied:'İsim uygulandı',
+    role_0:'Komutan',role_1:'Yüzbaşı',role_2:'Keskin Nişancı',role_3:'Saldırı',role_4:'Destek',role_5:'Keşifçi',role_6:'Sağlıkçı',role_7:'Yıkıcı',role_8:'İstihbarat',role_9:'Hayalet',
+    sym_gaming:'Oyun',sym_stars:'Yıldızlar',sym_crowns:'Taçlar',sym_nature:'Doğa',sym_borders:'Kenarlıklar',sym_glitch:'Glitch',sym_arabic:'Arapça',
+  },
+  ru:{flag:'🇷🇺',code:'RU',dir:'ltr',name:'Русский',
+    tab_styles:'Стили',tab_frames:'Рамки',tab_ai:'AI Имена',tab_profile:'Карта Профиля',tab_clan:'Клан',tab_battle:'Битва Имён',tab_favs:'Избранное',
+    input_placeholder:'Введите ник геймера…',btn_clear:'Очистить',btn_random:'Случайное',opt_case:'Регистр',case_orig:'Исходный',opt_space:'Пробел',space_normal:'Обычный',
+    frames_lbl:'Рамки Геймера',frames_ttl:'Окружи своё имя иконическими рамками',btn_copy_frame:'Копировать рамку',btn_copy_all:'Копировать все',
+    ai_title:'AI Генератор Имён',ai_sub:'На базе Claude · Уникальные имена для твоего стиля',ai_vibe:'Вайб',ai_game:'Игра',ai_length:'Длина',ai_keyword:'Ключевое слово (необязательно)',kw_placeholder:'огонь, тень, призрак…',btn_generate:'⚡ Создать 12 Имён',ai_empty:'НАЖМИ СОЗДАТЬ ДЛЯ УНИКАЛЬНЫХ AI-ИМЁН',
+    vibe_dark:'Тёмный и Загадочный',vibe_fire:'Огонь и Агрессия',vibe_ghost:'Призрак / Скрытность',vibe_dragon:'Дракон / Мифический',vibe_cyber:'Кибер / Технологии',vibe_god:'Бог-уровень / OP',vibe_cute:'Милый и Дикий',vibe_military:'Военный / Тактический',
+    len_short:'Короткое (4-7)',len_medium:'Среднее (8-12)',len_fancy:'Fancy Unicode',len_symbol:'Много символов',len_word:'Комбо слов',game_any:'Любая Игра',
+    profile_lbl:'Карта Идентификации',profile_ttl:'Создай свой профиль геймера',
+    pf_name:'Отображаемое имя',pf_style:'Стиль имени',pf_game:'Игра',pf_rank:'Ранг',pf_kd:'Соотношение K/D',pf_wins:'Всего побед',pf_hs:'% Хедшотов',pf_emoji:'Аватар эмодзи',pf_tagline:'Слоган',pf_clan:'Тег клана',
+    style_plain:'Обычный',style_boldcursive:'Жирный курсив',style_gothic:'Готический',style_boldsans:'Жирный Sans',style_double:'Двойной',
+    stat_kd:'K/D',stat_wins:'Победы',stat_hs:'Хедшоты',badge_top:'Топ Игрок',badge_creator:'Создатель',
+    btn_copy_card:'Копировать карту',btn_share:'Поделиться',
+    clan_lbl:'Отряд / Клан',clan_ttl:'Создай совпадающие имена для всего клана',clan_tag_ph:'Тег клана напр: [ELITE]',clan_member_ph:'Добавить участника…',btn_add_member:'Добавить',clan_empty_hint:'ДОБАВЬ УЧАСТНИКОВ ВЫШЕ →',clan_font:'Шрифт Отряда',font_cursive:'Курсив',font_gothic:'Готический',font_bold:'Жирный',font_double:'Двойной',clan_output_empty:'ДОБАВЬ УЧАСТНИКОВ ДЛЯ ИМЁН',
+    battle_lbl:'Арена Битвы',battle_ttl:'Проголосуй за лучшее имя геймера',battle_nameA:'Имя A',battle_nameB:'Имя B',btn_start_battle:'⚔ Начать битву',btn_random_battle:'🎲 Случайные имена',btn_reset:'Сбросить голоса',btn_vote:'▲ ГОЛОСОВАТЬ',battle_history:'История',battle_no_history:'БЕЗ БИТВ — НАЧНИ ВЫШЕ',voted_msg:'✓ ГОЛОС ЗАСЧИТАН',
+    favs_lbl:'Сохранённые имена',favs_ttl:'Твои любимые творения',btn_clear_all:'Очистить всё',favs_empty:'НЕТ ИЗБРАННЫХ · ПОСТАВЬ ЗВЕЗДУ В СТИЛЯХ',
+    btn_copy_link:'Копировать ссылку',footer_txt:'Создано для геймеров с ♥',header_sub:'Система игровой идентификации',game_mode:'РЕЖИМ ИГРЫ',copied:'Скопировано!',saved:'⭐ Сохранено!',already_saved:'Уже сохранено!',already_voted:'Уже проголосовал!',link_copied:'Ссылка скопирована!',all_copied:'Все рамки скопированы!',battle_started:'Битва началась — голосуй!',votes_reset:'Голоса сброшены!',sent_to_battle:'Имя отправлено в битву!',name_applied:'Имя применено',
+    role_0:'Командир',role_1:'Лейтенант',role_2:'Снайпер',role_3:'Штурм',role_4:'Поддержка',role_5:'Разведчик',role_6:'Медик',role_7:'Подрывник',role_8:'Рекон',role_9:'Призрак',
+    sym_gaming:'Игры',sym_stars:'Звёзды',sym_crowns:'Короны',sym_nature:'Природа',sym_borders:'Рамки',sym_glitch:'Глитч',sym_arabic:'Арабский',
+  },
+  vi:{flag:'🇻🇳',code:'VI',dir:'ltr',name:'Tiếng Việt',tab_styles:'Kiểu chữ',tab_frames:'Khung',tab_ai:'Tên AI',tab_profile:'Thẻ hồ sơ',tab_clan:'Xây dựng Clan',tab_battle:'Trận chiến tên',tab_favs:'Yêu thích',input_placeholder:'Nhập tên game của bạn…',btn_clear:'Xóa',btn_random:'Ngẫu nhiên',opt_case:'Chữ hoa',case_orig:'Gốc',opt_space:'Cách',space_normal:'Bình thường',frames_lbl:'Khung Gamer',frames_ttl:'Bao quanh tên bạn bằng khung biểu tượng',btn_copy_frame:'Sao chép khung',btn_copy_all:'Sao chép tất cả',ai_title:'Tạo tên AI',ai_sub:'Được hỗ trợ bởi Claude · Tên độc đáo',ai_vibe:'Phong cách',ai_game:'Game',ai_length:'Độ dài',ai_keyword:'Từ khóa (tùy chọn)',kw_placeholder:'lửa, bóng tối, ma…',btn_generate:'⚡ Tạo 12 tên',ai_empty:'NHẤN TẠO ĐỂ CÓ TÊN AI ĐỘC ĐÁO',vibe_dark:'Tối & Bí ẩn',vibe_fire:'Lửa & Hung hăng',vibe_ghost:'Ma / Ẩn thân',vibe_dragon:'Rồng / Thần thoại',vibe_cyber:'Cyber / Công nghệ',vibe_god:'Cấp thần / OP',vibe_cute:'Dễ thương & Bạo lực',vibe_military:'Quân sự / Chiến thuật',len_short:'Ngắn (4-7)',len_medium:'Trung bình (8-12)',len_fancy:'Unicode đẹp',len_symbol:'Nhiều ký hiệu',len_word:'Kết hợp từ',game_any:'Mọi game',profile_lbl:'Thẻ danh tính',profile_ttl:'Tạo hồ sơ gamer chia sẻ được',pf_name:'Tên hiển thị',pf_style:'Kiểu tên',pf_game:'Game',pf_rank:'Hạng',pf_kd:'Tỉ lệ K/D',pf_wins:'Tổng thắng',pf_hs:'% Headshot',pf_emoji:'Biểu tượng',pf_tagline:'Khẩu hiệu',pf_clan:'Tag clan',style_plain:'Thường',style_boldcursive:'Nghiêng đậm',style_gothic:'Gothic',style_boldsans:'Sans đậm',style_double:'Đôi',stat_kd:'K/D',stat_wins:'Thắng',stat_hs:'Headshot',badge_top:'Tay súng đỉnh',badge_creator:'Creator',btn_copy_card:'Sao chép thẻ',btn_share:'Chia sẻ link',clan_lbl:'Đội / Clan',clan_ttl:'Tạo tên phù hợp cho cả clan',clan_tag_ph:'Tag clan vd: [ELITE]',clan_member_ph:'Thêm thành viên…',btn_add_member:'Thêm',clan_empty_hint:'THÊM THÀNH VIÊN Ở TRÊN →',clan_font:'Font đội',font_cursive:'Nghiêng',font_gothic:'Gothic',font_bold:'Đậm',font_double:'Đôi',clan_output_empty:'THÊM THÀNH VIÊN ĐỂ THẤY TÊN',battle_lbl:'Đấu trường',battle_ttl:'Bình chọn tên gamer hay nhất',battle_nameA:'Tên A',battle_nameB:'Tên B',btn_start_battle:'⚔ Bắt đầu trận',btn_random_battle:'🎲 Tên ngẫu nhiên',btn_reset:'Đặt lại',btn_vote:'▲ BỎ PHIẾU',battle_history:'Lịch sử',battle_no_history:'CHƯA CÓ TRẬN ĐẤU',voted_msg:'✓ ĐÃ BỎ PHIẾU',favs_lbl:'Tên đã lưu',favs_ttl:'Tác phẩm yêu thích',btn_clear_all:'Xóa hết',favs_empty:'CHƯA YÊU THÍCH · GẮN SAO TÊN Ở KIỂU CHỮ',btn_copy_link:'Sao chép link',footer_txt:'Tạo ra cho game thủ với ♥',header_sub:'Hệ thống danh tính gamer tối thượng',game_mode:'CHẾ ĐỘ GAME',copied:'Đã sao chép!',saved:'⭐ Đã lưu!',already_saved:'Đã lưu rồi!',already_voted:'Đã bỏ phiếu!',link_copied:'Đã sao chép link!',all_copied:'Đã sao chép tất cả!',battle_started:'Trận bắt đầu — bỏ phiếu ngay!',votes_reset:'Đã đặt lại!',sent_to_battle:'Đã gửi tên vào trận!',name_applied:'Đã áp dụng tên',role_0:'Chỉ huy',role_1:'Phó',role_2:'Bắn tỉa',role_3:'Xung kích',role_4:'Hỗ trợ',role_5:'Trinh sát',role_6:'Y tá',role_7:'Phá hoại',role_8:'Thám thính',role_9:'Ảo ảnh',sym_gaming:'Gaming',sym_stars:'Ngôi sao',sym_crowns:'Vương miện',sym_nature:'Thiên nhiên',sym_borders:'Viền',sym_glitch:'Glitch',sym_arabic:'Ả Rập'},
+  th:{flag:'🇹🇭',code:'TH',dir:'ltr',name:'ภาษาไทย',tab_styles:'สไตล์',tab_frames:'กรอบ',tab_ai:'ชื่อ AI',tab_profile:'การ์ดโปรไฟล์',tab_clan:'สร้างแคลน',tab_battle:'สู้ชื่อ',tab_favs:'โปรด',input_placeholder:'ใส่ชื่อเกมเมอร์…',btn_clear:'ล้าง',btn_random:'สุ่ม',opt_case:'ตัวอักษร',case_orig:'ต้นฉบับ',opt_space:'เว้น',space_normal:'ปกติ',frames_lbl:'กรอบเกมเมอร์',frames_ttl:'ล้อมชื่อด้วยกรอบสุดเจ๋ง',btn_copy_frame:'คัดลอกกรอบ',btn_copy_all:'คัดลอกทั้งหมด',ai_title:'สร้างชื่อ AI',ai_sub:'ขับเคลื่อนด้วย Claude · ชื่อเฉพาะสำหรับคุณ',ai_vibe:'ไวบ์',ai_game:'เกม',ai_length:'ความยาว',ai_keyword:'คีย์เวิร์ด (ไม่บังคับ)',kw_placeholder:'ไฟ, เงา, ผี…',btn_generate:'⚡ สร้าง 12 ชื่อ',ai_empty:'กด สร้าง เพื่อรับชื่อ AI ที่ไม่ซ้ำใคร',vibe_dark:'มืดและลึกลับ',vibe_fire:'ไฟและก้าวร้าว',vibe_ghost:'ผี / ซ่อนตัว',vibe_dragon:'มังกร / ตำนาน',vibe_cyber:'ไซเบอร์ / เทค',vibe_god:'ระดับเทพ / OP',vibe_cute:'น่ารักและดุ',vibe_military:'ทหาร / ยุทธวิธี',len_short:'สั้น (4-7)',len_medium:'กลาง (8-12)',len_fancy:'ยูนิโค้ดหรู',len_symbol:'เน้นสัญลักษณ์',len_word:'รวมคำ',game_any:'ทุกเกม',profile_lbl:'การ์ดตัวตน',profile_ttl:'สร้างโปรไฟล์เกมเมอร์แชร์ได้',pf_name:'ชื่อแสดง',pf_style:'สไตล์ชื่อ',pf_game:'เกม',pf_rank:'แรงค์',pf_kd:'อัตรา K/D',pf_wins:'ชนะทั้งหมด',pf_hs:'% เฮดช็อต',pf_emoji:'อีโมจิ',pf_tagline:'สโลแกน',pf_clan:'แท็กแคลน',style_plain:'ธรรมดา',style_boldcursive:'เอียงหนา',style_gothic:'โกธิก',style_boldsans:'ซานหนา',style_double:'สองชั้น',stat_kd:'K/D',stat_wins:'ชนะ',stat_hs:'เฮดช็อต',badge_top:'ผู้เล่นยอดเยี่ยม',badge_creator:'ครีเอเตอร์',btn_copy_card:'คัดลอกการ์ด',btn_share:'แชร์ลิงก์',clan_lbl:'ทีม / แคลน',clan_ttl:'สร้างชื่อที่เข้ากันสำหรับทั้งทีม',clan_tag_ph:'แท็กแคลน เช่น [ELITE]',clan_member_ph:'เพิ่มสมาชิก…',btn_add_member:'เพิ่ม',clan_empty_hint:'เพิ่มสมาชิกข้างบน →',clan_font:'ฟอนต์ทีม',font_cursive:'เอียง',font_gothic:'โกธิก',font_bold:'หนา',font_double:'สอง',clan_output_empty:'เพิ่มสมาชิกเพื่อดูชื่อ',battle_lbl:'สนามสู้ชื่อ',battle_ttl:'โหวตชื่อเกมเมอร์ที่ดีที่สุด',battle_nameA:'ชื่อ A',battle_nameB:'ชื่อ B',btn_start_battle:'⚔ เริ่มสู้',btn_random_battle:'🎲 ชื่อสุ่ม',btn_reset:'รีเซ็ต',btn_vote:'▲ โหวต',battle_history:'ประวัติ',battle_no_history:'ยังไม่มีการสู้',voted_msg:'✓ โหวตแล้ว',favs_lbl:'ชื่อที่บันทึก',favs_ttl:'ผลงานโปรดของคุณ',btn_clear_all:'ล้างทั้งหมด',favs_empty:'ยังไม่มีโปรด · ดาวชื่อจากแท็บสไตล์',btn_copy_link:'คัดลอกลิงก์',footer_txt:'สร้างสำหรับเกมเมอร์ด้วย ♥',header_sub:'ระบบตัวตนเกมเมอร์สุดยอด',game_mode:'โหมดเกม',copied:'คัดลอกแล้ว!',saved:'⭐ บันทึกแล้ว!',already_saved:'บันทึกไปแล้ว!',already_voted:'โหวตไปแล้ว!',link_copied:'คัดลอกลิงก์แล้ว!',all_copied:'คัดลอกทั้งหมดแล้ว!',battle_started:'เริ่มแล้ว — โหวตเลย!',votes_reset:'รีเซ็ตแล้ว!',sent_to_battle:'ส่งชื่อไปสู้แล้ว!',name_applied:'นำชื่อไปใช้แล้ว',role_0:'ผู้บัญชาการ',role_1:'รองผู้บัญชาการ',role_2:'สไนเปอร์',role_3:'จู่โจม',role_4:'สนับสนุน',role_5:'สำรวจ',role_6:'พยาบาล',role_7:'ทำลาย',role_8:'ลาดตระเวน',role_9:'ผี',sym_gaming:'เกม',sym_stars:'ดาว',sym_crowns:'มงกุฎ',sym_nature:'ธรรมชาติ',sym_borders:'กรอบ',sym_glitch:'กลิตช์',sym_arabic:'อาหรับ'},
+  de:{flag:'🇩🇪',code:'DE',dir:'ltr',name:'Deutsch',tab_styles:'Stile',tab_frames:'Rahmen',tab_ai:'KI Namen',tab_profile:'Profilkarte',tab_clan:'Clan-Builder',tab_battle:'Namenskampf',tab_favs:'Favoriten',input_placeholder:'Gamer-Tag eingeben…',btn_clear:'Löschen',btn_random:'Zufällig',opt_case:'Groß/Klein',case_orig:'Orig',opt_space:'Abstand',space_normal:'Normal',frames_lbl:'Gamer-Rahmen',frames_ttl:'Umrahme deinen Namen mit ikonischen Rändern',btn_copy_frame:'Rahmen kopieren',btn_copy_all:'Alle kopieren',ai_title:'KI-Namensgenerator',ai_sub:'Angetrieben von Claude · Einzigartige Namen für deinen Stil',ai_vibe:'Stimmung',ai_game:'Spiel',ai_length:'Länge',ai_keyword:'Schlüsselwort (optional)',kw_placeholder:'Feuer, Schatten, Geist…',btn_generate:'⚡ 12 Namen erstellen',ai_empty:'ERSTELLEN DRÜCKEN FÜR EINZIGARTIGE KI-NAMEN',vibe_dark:'Dunkel & Geheimnisvoll',vibe_fire:'Feuer & Aggression',vibe_ghost:'Geist / Stealth',vibe_dragon:'Drache / Mythisch',vibe_cyber:'Cyber / Tech',vibe_god:'Gottlevel / OP',vibe_cute:'Süß & Wild',vibe_military:'Militärisch / Taktisch',len_short:'Kurz (4-7)',len_medium:'Mittel (8-12)',len_fancy:'Fancy Unicode',len_symbol:'Symbolreich',len_word:'Wortkombination',game_any:'Beliebiges Spiel',profile_lbl:'Ausweis',profile_ttl:'Erstelle dein teilbares Gamer-Profil',pf_name:'Angezeigter Name',pf_style:'Namenstil',pf_game:'Spiel',pf_rank:'Rang',pf_kd:'K/D-Verhältnis',pf_wins:'Gesamtsiege',pf_hs:'Headshot %',pf_emoji:'Avatar-Emoji',pf_tagline:'Slogan',pf_clan:'Clan-Tag',style_plain:'Normal',style_boldcursive:'Fett Kursiv',style_gothic:'Gotisch',style_boldsans:'Fett Sans',style_double:'Doppelt',stat_kd:'K/D',stat_wins:'Siege',stat_hs:'Headshots',badge_top:'Bester Spieler',badge_creator:'Creator',btn_copy_card:'Karte kopieren',btn_share:'Link teilen',clan_lbl:'Squad / Clan',clan_ttl:'Passende Namen für den ganzen Clan erstellen',clan_tag_ph:'Clan-Tag z.B. [ELITE]',clan_member_ph:'Mitglied hinzufügen…',btn_add_member:'Hinzufügen',clan_empty_hint:'MITGLIEDER OBEN HINZUFÜGEN →',clan_font:'Squad-Schrift',font_cursive:'Kursiv',font_gothic:'Gotisch',font_bold:'Fett',font_double:'Doppelt',clan_output_empty:'MITGLIEDER HINZUFÜGEN FÜR NAMEN',battle_lbl:'Namensschlacht-Arena',battle_ttl:'Für den besten Gamer-Namen abstimmen',battle_nameA:'Name A',battle_nameB:'Name B',btn_start_battle:'⚔ Kampf starten',btn_random_battle:'🎲 Zufallsnamen',btn_reset:'Stimmen zurücksetzen',btn_vote:'▲ ABSTIMMEN',battle_history:'Kampfhistorie',battle_no_history:'NOCH KEINE KÄMPFE',voted_msg:'✓ STIMME GEZÄHLT',favs_lbl:'Gespeicherte Namen',favs_ttl:'Deine Lieblingskreationen',btn_clear_all:'Alle löschen',favs_empty:'KEINE FAVORITEN · STERN AN EINEN NAMEN IN STILE',btn_copy_link:'Link kopieren',footer_txt:'Mit ♥ für Gamer gemacht',header_sub:'Ultimatives Gamer-Identitätssystem',game_mode:'SPIELMODUS',copied:'Kopiert!',saved:'⭐ Gespeichert!',already_saved:'Bereits gespeichert!',already_voted:'Bereits abgestimmt!',link_copied:'Link kopiert!',all_copied:'Alle Rahmen kopiert!',battle_started:'Kampf gestartet — jetzt abstimmen!',votes_reset:'Stimmen zurückgesetzt!',sent_to_battle:'Name zum Kampf gesendet!',name_applied:'Name angewendet',role_0:'Kommandant',role_1:'Leutnant',role_2:'Scharfschütze',role_3:'Angriff',role_4:'Unterstützung',role_5:'Aufklärer',role_6:'Sanitäter',role_7:'Sprengmeister',role_8:'Aufklärung',role_9:'Geist',sym_gaming:'Gaming',sym_stars:'Sterne',sym_crowns:'Kronen',sym_nature:'Natur',sym_borders:'Ränder',sym_glitch:'Glitch',sym_arabic:'Arabisch'},
+  ms:{flag:'🇲🇾',code:'MS',dir:'ltr',name:'Bahasa Melayu',tab_styles:'Gaya',tab_frames:'Bingkai',tab_ai:'Nama AI',tab_profile:'Kad Profil',tab_clan:'Pembina Klan',tab_battle:'Pertarungan Nama',tab_favs:'Kegemaran',input_placeholder:'Masukkan nama gamer…',btn_clear:'Padam',btn_random:'Rawak',opt_case:'Huruf',case_orig:'Asal',opt_space:'Ruang',space_normal:'Normal',frames_lbl:'Bingkai Gamer',frames_ttl:'Hiasi namamu dengan bingkai ikonik',btn_copy_frame:'Salin Bingkai',btn_copy_all:'Salin Semua',ai_title:'Penjana Nama AI',ai_sub:'Dikuasakan Claude · Nama unik untuk gayamu',ai_vibe:'Suasana',ai_game:'Permainan',ai_length:'Panjang',ai_keyword:'Kata kunci (pilihan)',kw_placeholder:'api, bayang, hantu…',btn_generate:'⚡ Jana 12 Nama',ai_empty:'TEKAN JANA UNTUK NAMA AI UNIK',vibe_dark:'Gelap & Misteri',vibe_fire:'Api & Agresif',vibe_ghost:'Hantu / Siluman',vibe_dragon:'Naga / Mitos',vibe_cyber:'Siber / Teknologi',vibe_god:'Tahap Dewa / OP',vibe_cute:'Comel & Liar',vibe_military:'Tentera / Taktikal',len_short:'Pendek (4-7)',len_medium:'Sederhana (8-12)',len_fancy:'Unicode Mewah',len_symbol:'Banyak simbol',len_word:'Gabungan kata',game_any:'Semua Permainan',profile_lbl:'Kad Pengenalan',profile_ttl:'Bina profil gamer yang boleh dikongsi',pf_name:'Nama paparan',pf_style:'Gaya nama',pf_game:'Permainan',pf_rank:'Pangkat',pf_kd:'Nisbah K/D',pf_wins:'Jumlah menang',pf_hs:'% Headshot',pf_emoji:'Emoji avatar',pf_tagline:'Tagline',pf_clan:'Tag klan',style_plain:'Biasa',style_boldcursive:'Kursif Tebal',style_gothic:'Gotik',style_boldsans:'Sans Tebal',style_double:'Berganda',stat_kd:'K/D',stat_wins:'Menang',stat_hs:'Headshot',badge_top:'Pemain Terbaik',badge_creator:'Pencipta Kandungan',btn_copy_card:'Salin Kad',btn_share:'Kongsi Pautan',clan_lbl:'Pasukan / Klan',clan_ttl:'Bina nama sepadan untuk seluruh klan',clan_tag_ph:'Tag klan cth: [ELITE]',clan_member_ph:'Tambah ahli…',btn_add_member:'Tambah Ahli',clan_empty_hint:'TAMBAH AHLI DI ATAS →',clan_font:'Fon Pasukan',font_cursive:'Kursif',font_gothic:'Gotik',font_bold:'Tebal',font_double:'Berganda',clan_output_empty:'TAMBAH AHLI UNTUK LIHAT NAMA',battle_lbl:'Arena Pertarungan',battle_ttl:'Undi nama gamer terbaik',battle_nameA:'Nama A',battle_nameB:'Nama B',btn_start_battle:'⚔ Mulakan',btn_random_battle:'🎲 Nama Rawak',btn_reset:'Set Semula Undi',btn_vote:'▲ UNDI INI',battle_history:'Sejarah Pertarungan',battle_no_history:'TIADA PERTARUNGAN LAGI',voted_msg:'✓ UNDI DIREKOD',favs_lbl:'Nama Disimpan',favs_ttl:'Kreasi kegemaran anda',btn_clear_all:'Padam Semua',favs_empty:'TIADA KEGEMARAN · BINTANG NAMA DARI GAYA',btn_copy_link:'Salin Pautan',footer_txt:'Dibuat untuk gamer dengan ♥',header_sub:'Sistem identiti gamer terbaik',game_mode:'MOD PERMAINAN',copied:'Disalin!',saved:'⭐ Disimpan!',already_saved:'Sudah disimpan!',already_voted:'Sudah mengundi!',link_copied:'Pautan disalin!',all_copied:'Semua bingkai disalin!',battle_started:'Pertarungan bermula — undi sekarang!',votes_reset:'Undi ditetapkan semula!',sent_to_battle:'Nama dihantar ke pertarungan!',name_applied:'Nama diterapkan',role_0:'Komander',role_1:'Leftenan',role_2:'Penembak Tepat',role_3:'Serangan',role_4:'Sokongan',role_5:'Pengintip',role_6:'Perubatan',role_7:'Pemusnah',role_8:'Perisikan',role_9:'Hantu',sym_gaming:'Gaming',sym_stars:'Bintang',sym_crowns:'Mahkota',sym_nature:'Alam',sym_borders:'Sempadan',sym_glitch:'Glitch',sym_arabic:'Arab'},
+  it:{flag:'🇮🇹',code:'IT',dir:'ltr',name:'Italiano',tab_styles:'Stili',tab_frames:'Cornici',tab_ai:'Nomi AI',tab_profile:'Carta Profilo',tab_clan:'Costruttore Clan',tab_battle:'Battaglia di Nomi',tab_favs:'Preferiti',input_placeholder:'Inserisci il tuo nick gamer…',btn_clear:'Cancella',btn_random:'Casuale',opt_case:'Maiuscolo',case_orig:'Orig',opt_space:'Spazio',space_normal:'Normale',frames_lbl:'Cornici Gamer',frames_ttl:'Circonda il tuo nome con bordi iconici',btn_copy_frame:'Copia Cornice',btn_copy_all:'Copia Tutte',ai_title:'Generatore Nomi AI',ai_sub:'Alimentato da Claude · Nomi unici per il tuo stile',ai_vibe:'Atmosfera',ai_game:'Gioco',ai_length:'Lunghezza',ai_keyword:'Parola chiave (opzionale)',kw_placeholder:'fuoco, ombra, fantasma…',btn_generate:'⚡ Genera 12 Nomi',ai_empty:'PREMI GENERA PER CREARE NOMI AI UNICI',vibe_dark:'Oscuro e Misterioso',vibe_fire:'Fuoco e Aggressività',vibe_ghost:'Fantasma / Furtivo',vibe_dragon:'Drago / Mitico',vibe_cyber:'Cyber / Tech',vibe_god:'Livello Dio / OP',vibe_cute:'Carino e Selvaggio',vibe_military:'Militare / Tattico',len_short:'Corto (4-7)',len_medium:'Medio (8-12)',len_fancy:'Unicode Elegante',len_symbol:'Ricco di simboli',len_word:'Combinazione di parole',game_any:'Qualsiasi gioco',profile_lbl:'Carta d\'identità',profile_ttl:'Crea il tuo profilo gamer condivisibile',pf_name:'Nome visualizzato',pf_style:'Stile del nome',pf_game:'Gioco',pf_rank:'Grado',pf_kd:'Rapporto K/D',pf_wins:'Vittorie totali',pf_hs:'% Headshot',pf_emoji:'Emoji avatar',pf_tagline:'Slogan',pf_clan:'Tag clan',style_plain:'Normale',style_boldcursive:'Corsivo Grassetto',style_gothic:'Gotico',style_boldsans:'Sans Grassetto',style_double:'Doppio',stat_kd:'K/D',stat_wins:'Vittorie',stat_hs:'Headshot',badge_top:'Miglior Giocatore',badge_creator:'Content Creator',btn_copy_card:'Copia Carta',btn_share:'Condividi Link',clan_lbl:'Squadra / Clan',clan_ttl:'Crea nomi coordinati per tutto il clan',clan_tag_ph:'Tag clan es: [ELITE]',clan_member_ph:'Aggiungi membro…',btn_add_member:'Aggiungi',clan_empty_hint:'AGGIUNGI MEMBRI SOPRA →',clan_font:'Font Squadra',font_cursive:'Corsivo',font_gothic:'Gotico',font_bold:'Grassetto',font_double:'Doppio',clan_output_empty:'AGGIUNGI MEMBRI PER VEDERE I NOMI',battle_lbl:'Arena di Battaglia',battle_ttl:'Vota per il miglior nome gamer',battle_nameA:'Nome A',battle_nameB:'Nome B',btn_start_battle:'⚔ Inizia Battaglia',btn_random_battle:'🎲 Nomi Casuali',btn_reset:'Reimposta Voti',btn_vote:'▲ VOTA',battle_history:'Storico',battle_no_history:'NESSUNA BATTAGLIA — INIZIA SOPRA',voted_msg:'✓ VOTO REGISTRATO',favs_lbl:'Nomi Salvati',favs_ttl:'Le tue creazioni preferite',btn_clear_all:'Cancella Tutto',favs_empty:'NESSUN PREFERITO · AGGIUNGI STELLA DAGLI STILI',btn_copy_link:'Copia Link',footer_txt:'Fatto per i gamer con ♥',header_sub:'Sistema di identità gamer definitivo',game_mode:'MODALITÀ GIOCO',copied:'Copiato!',saved:'⭐ Salvato!',already_saved:'Già salvato!',already_voted:'Hai già votato!',link_copied:'Link copiato!',all_copies:'Tutte le cornici copiate!',battle_started:'Battaglia iniziata — vota ora!',votes_reset:'Voti reimpostati!',sent_to_battle:'Nome inviato alla battaglia!',name_applied:'Nome applicato',role_0:'Comandante',role_1:'Tenente',role_2:'Cecchino',role_3:'Assalto',role_4:'Supporto',role_5:'Esploratore',role_6:'Medico',role_7:'Demolitore',role_8:'Ricognizione',role_9:'Fantasma',sym_gaming:'Gaming',sym_stars:'Stelle',sym_crowns:'Corone',sym_nature:'Natura',sym_borders:'Bordi',sym_glitch:'Glitch',sym_arabic:'Arabo'},
+  pl:{flag:'🇵🇱',code:'PL',dir:'ltr',name:'Polski',tab_styles:'Style',tab_frames:'Ramki',tab_ai:'Nazwy AI',tab_profile:'Karta Profilu',tab_clan:'Budowniczy Klanu',tab_battle:'Bitwa Nazw',tab_favs:'Ulubione',input_placeholder:'Wpisz swój nick gracza…',btn_clear:'Wyczyść',btn_random:'Losowe',opt_case:'Wielkość',case_orig:'Oryg.',opt_space:'Odstęp',space_normal:'Normalny',frames_lbl:'Ramki Gracza',frames_ttl:'Otocz swoje imię ikonicznymi obramowaniami',btn_copy_frame:'Skopiuj ramkę',btn_copy_all:'Skopiuj wszystkie',ai_title:'Generator nazw AI',ai_sub:'Napędzany przez Claude · Unikalne nazwy dla Twojego stylu',ai_vibe:'Klimat',ai_game:'Gra',ai_length:'Długość',ai_keyword:'Słowo kluczowe (opcjonalne)',kw_placeholder:'ogień, cień, duch…',btn_generate:'⚡ Wygeneruj 12 Nazw',ai_empty:'KLIKNIJ GENERUJ DLA UNIKALNYCH NAZW AI',vibe_dark:'Ciemny i Tajemniczy',vibe_fire:'Ogień i Agresja',vibe_ghost:'Duch / Skradanka',vibe_dragon:'Smok / Mityczny',vibe_cyber:'Cyber / Tech',vibe_god:'God-tier / OP',vibe_cute:'Słodki i Dziki',vibe_military:'Militarny / Taktyczny',len_short:'Krótki (4-7)',len_medium:'Średni (8-12)',len_fancy:'Ozdobny Unicode',len_symbol:'Pełen symboli',len_word:'Kombinacja słów',game_any:'Dowolna Gra',profile_lbl:'Karta Tożsamości',profile_ttl:'Stwórz swój udostępnialny profil gracza',pf_name:'Wyświetlana nazwa',pf_style:'Styl nazwy',pf_game:'Gra',pf_rank:'Ranga',pf_kd:'Stosunek K/D',pf_wins:'Łączne wygrane',pf_hs:'% Strzałów w głowę',pf_emoji:'Emoji awatara',pf_tagline:'Hasło',pf_clan:'Tag klanu',style_plain:'Zwykły',style_boldcursive:'Pogrubiona kursywa',style_gothic:'Gotyk',style_boldsans:'Pogrubiony Sans',style_double:'Podwójny',stat_kd:'K/D',stat_wins:'Wygrane',stat_hs:'Headshoty',badge_top:'Najlepszy Gracz',badge_creator:'Twórca treści',btn_copy_card:'Skopiuj kartę',btn_share:'Udostępnij link',clan_lbl:'Drużyna / Klan',clan_ttl:'Stwórz pasujące nazwy dla całego klanu',clan_tag_ph:'Tag klanu np. [ELITE]',clan_member_ph:'Dodaj członka…',btn_add_member:'Dodaj',clan_empty_hint:'DODAJ CZŁONKÓW POWYŻEJ →',clan_font:'Czcionka Drużyny',font_cursive:'Kursywa',font_gothic:'Gotyk',font_bold:'Pogrubiony',font_double:'Podwójny',clan_output_empty:'DODAJ CZŁONKÓW ABY ZOBACZYĆ NAZWY',battle_lbl:'Arena Bitwy',battle_ttl:'Głosuj na najlepszą nazwę gracza',battle_nameA:'Nazwa A',battle_nameB:'Nazwa B',btn_start_battle:'⚔ Rozpocznij Bitwę',btn_random_battle:'🎲 Losowe Nazwy',btn_reset:'Zresetuj Głosy',btn_vote:'▲ GŁOSUJ',battle_history:'Historia',battle_no_history:'BRAK BITEW — ZACZNIJ POWYŻEJ',voted_msg:'✓ GŁOS ODDANY',favs_lbl:'Zapisane Nazwy',favs_ttl:'Twoje ulubione kreacje',btn_clear_all:'Wyczyść wszystko',favs_empty:'BRAK ULUBIONYCH · ZAZNACZ NAZWĘ W STYLACH',btn_copy_link:'Skopiuj link',footer_txt:'Zrobione dla graczy z ♥',header_sub:'Ostateczny system tożsamości gracza',game_mode:'TRYB GRY',copied:'Skopiowano!',saved:'⭐ Zapisano!',already_saved:'Już zapisano!',already_voted:'Już głosowałeś!',link_copied:'Link skopiowany!',all_copied:'Wszystkie ramki skopiowane!',battle_started:'Bitwa rozpoczęta — głosuj!',votes_reset:'Głosy zresetowane!',sent_to_battle:'Nazwa wysłana do bitwy!',name_applied:'Nazwa zastosowana',role_0:'Dowódca',role_1:'Porucznik',role_2:'Snajper',role_3:'Szturm',role_4:'Wsparcie',role_5:'Zwiadowca',role_6:'Sanitariusz',role_7:'Saper',role_8:'Zwiad',role_9:'Duch',sym_gaming:'Gaming',sym_stars:'Gwiazdy',sym_crowns:'Korony',sym_nature:'Natura',sym_borders:'Krawędzie',sym_glitch:'Glitch',sym_arabic:'Arabski'},
+  ro:{flag:'🇷🇴',code:'RO',dir:'ltr',name:'Română',tab_styles:'Stiluri',tab_frames:'Rame',tab_ai:'Nume AI',tab_profile:'Card Profil',tab_clan:'Constructor Clan',tab_battle:'Bătălia Numelor',tab_favs:'Favorite',input_placeholder:'Introdu tag-ul tău gamer…',btn_clear:'Șterge',btn_random:'Aleatoriu',opt_case:'Majuscule',case_orig:'Orig.',opt_space:'Spațiu',space_normal:'Normal',frames_lbl:'Rame Gamer',frames_ttl:'Înconjoară-ți numele cu rame iconice',btn_copy_frame:'Copiază Rama',btn_copy_all:'Copiază Toate',ai_title:'Generator Nume AI',ai_sub:'Alimentat de Claude · Nume unice pentru stilul tău',ai_vibe:'Atmosferă',ai_game:'Joc',ai_length:'Lungime',ai_keyword:'Cuvânt cheie (opțional)',kw_placeholder:'foc, umbră, fantomă…',btn_generate:'⚡ Generează 12 Nume',ai_empty:'APASĂ GENEREAZĂ PENTRU NUME AI UNICE',vibe_dark:'Întunecat și Misterios',vibe_fire:'Foc și Agresivitate',vibe_ghost:'Fantomă / Stealth',vibe_dragon:'Dragon / Mitic',vibe_cyber:'Cyber / Tech',vibe_god:'God-tier / OP',vibe_cute:'Drăguț și Sălbatic',vibe_military:'Militar / Tactic',len_short:'Scurt (4-7)',len_medium:'Mediu (8-12)',len_fancy:'Unicode Elegant',len_symbol:'Plin de simboluri',len_word:'Combinație de cuvinte',game_any:'Orice Joc',profile_lbl:'Carte de Identitate',profile_ttl:'Creează profilul tău gamer partajabil',pf_name:'Nume afișat',pf_style:'Stil nume',pf_game:'Joc',pf_rank:'Rang',pf_kd:'Raport K/D',pf_wins:'Total victorii',pf_hs:'% Headshot',pf_emoji:'Emoji avatar',pf_tagline:'Slogan',pf_clan:'Tag clan',style_plain:'Normal',style_boldcursive:'Cursiv Îngroșat',style_gothic:'Gotic',style_boldsans:'Sans Îngroșat',style_double:'Dublu',stat_kd:'K/D',stat_wins:'Victorii',stat_hs:'Headshot',badge_top:'Cel mai bun jucător',badge_creator:'Creator de conținut',btn_copy_card:'Copiază Cardul',btn_share:'Partajează Link',clan_lbl:'Echipă / Clan',clan_ttl:'Creează nume potrivite pentru tot clanul',clan_tag_ph:'Tag clan ex: [ELITE]',clan_member_ph:'Adaugă membru…',btn_add_member:'Adaugă',clan_empty_hint:'ADAUGĂ MEMBRI SUS →',clan_font:'Font Echipă',font_cursive:'Cursiv',font_gothic:'Gotic',font_bold:'Îngroșat',font_double:'Dublu',clan_output_empty:'ADAUGĂ MEMBRI PENTRU NUME',battle_lbl:'Arena Bătăliei',battle_ttl:'Votează pentru cel mai bun nume gamer',battle_nameA:'Nume A',battle_nameB:'Nume B',btn_start_battle:'⚔ Începe Bătălia',btn_random_battle:'🎲 Nume Aleatorii',btn_reset:'Resetează Voturi',btn_vote:'▲ VOTEAZĂ',battle_history:'Istoric',battle_no_history:'FĂRĂ BĂTĂLII — ÎNCEPE SUS',voted_msg:'✓ VOT ÎNREGISTRAT',favs_lbl:'Nume Salvate',favs_ttl:'Creațiile tale favorite',btn_clear_all:'Șterge Tot',favs_empty:'FĂRĂ FAVORITE · MARCHEAZĂ UN NUME DIN STILURI',btn_copy_link:'Copiază Link',footer_txt:'Făcut pentru gameri cu ♥',header_sub:'Sistem de identitate gamer suprem',game_mode:'MOD JOC',copied:'Copiat!',saved:'⭐ Salvat!',already_saved:'Deja salvat!',already_voted:'Ai votat deja!',link_copied:'Link copiat!',all_copied:'Toate ramele copiate!',battle_started:'Bătălia a început — votează acum!',votes_reset:'Voturi resetate!',sent_to_battle:'Nume trimis la bătălie!',name_applied:'Nume aplicat',role_0:'Comandant',role_1:'Locotenent',role_2:'Lunetist',role_3:'Asalt',role_4:'Suport',role_5:'Cercetaș',role_6:'Medic',role_7:'Demolator',role_8:'Recunoaștere',role_9:'Fantomă',sym_gaming:'Gaming',sym_stars:'Stele',sym_crowns:'Coroane',sym_nature:'Natură',sym_borders:'Margini',sym_glitch:'Glitch',sym_arabic:'Arabă'},
+};
+
+// ══════════════════════════════════════════════════════════
+// FONT STYLES DATA
+// ══════════════════════════════════════════════════════════
+const ST=[
+  {id:'cursive',l:'Cursive Script',t:'CURSIVE',f:x=>M(x,'𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏')},
+  {id:'boldcursive',l:'Bold Cursive',t:'CURSIVE',f:x=>M(x,'𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃')},
+  {id:'gothic',l:'Gothic Fraktur',t:'GOTHIC',f:x=>M(x,'𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷')},
+  {id:'boldgothic',l:'Bold Gothic',t:'GOTHIC',f:x=>M(x,'𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟')},
+  {id:'bold',l:'Bold Serif',t:'BOLD',f:x=>M(x,'𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳')},
+  {id:'boldsans',l:'Bold Sans',t:'BOLD',f:x=>M(x,'𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇')},
+  {id:'italic',l:'Italic Serif',t:'ITALIC',f:x=>M(x,'𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧')},
+  {id:'italicsans',l:'Italic Sans',t:'ITALIC',f:x=>M(x,'𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻')},
+  {id:'double',l:'Double Struck',t:'UNIQUE',f:x=>M(x,'𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫')},
+  {id:'bubble',l:'Bubble Letters',t:'BUBBLE',f:x=>M(x,'ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ')},
+  {id:'blackbub',l:'Black Bubble',t:'BUBBLE',f:x=>M(x,'🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩')},
+  {id:'fw',l:'Full Width',t:'UNIQUE',f:x=>[...x].map(c=>{const n=c.charCodeAt(0);return n>=33&&n<=126?String.fromCharCode(n+65248):c===' '?'\u3000':c}).join('')},
+  {id:'sc',l:'Small Caps',t:'UNIQUE',f:x=>M(x,'ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾQᴿˢᵀᵁᵛᵂˣʸᶻᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖᵍʳˢᵗᵘᵛʷˣʸᶻ')},
+  {id:'stk',l:'Strikethrough',t:'STRIKE',f:x=>[...x].map(c=>/[a-zA-Z0-9]/.test(c)?c+'\u0336':c).join('')},
+  {id:'du',l:'Double Underline',t:'STRIKE',f:x=>[...x].map(c=>/[a-zA-Z0-9]/.test(c)?c+'\u0333':c).join('')},
+  {id:'ov',l:'Overline',t:'STRIKE',f:x=>[...x].map(c=>/[a-zA-Z0-9]/.test(c)?c+'\u0305':c).join('')},
+  {id:'wv',l:'Wave',t:'STRIKE',f:x=>[...x].map(c=>/[a-zA-Z0-9]/.test(c)?c+'\u0330':c).join('')},
+  {id:'mir',l:'Mirror Flip',t:'UNIQUE',f:x=>[...x].reverse().map(c=>{const m={a:'ɐ',b:'q',c:'ɔ',d:'p',e:'ǝ',f:'ɟ',g:'ƃ',h:'ɥ',i:'ᴉ',j:'ɾ',k:'ʞ',l:'l',m:'ɯ',n:'u',o:'o',p:'d',q:'b',r:'ɹ',s:'s',t:'ʇ',u:'n',v:'ʌ',w:'ʍ',x:'x',y:'ʎ',z:'z'};return m[c.toLowerCase()]||c}).join('')},
+];
+
+const FRAMES=[
+  {n:'Elite',o:'꧁༒☬',c:'☬༒꧂'},{n:'Dragon',o:'꧁༺',c:'༻꧂'},{n:'Crown',o:'♛♛',c:'♛♛'},
+  {n:'Fire',o:'🔥꧁',c:'꧂🔥'},{n:'Star',o:'★彡',c:'彡★'},{n:'Sword',o:'⚔✧',c:'✧⚔'},
+  {n:'Shadow',o:'▄︻̷̿┻̿═━',c:'━═━'},{n:'Royal',o:'【†',c:'†】'},{n:'Storm',o:'⚡»',c:'«⚡'},
+  {n:'Ghost',o:'〖☠',c:'☠〗'},{n:'Lotus',o:'✿꧁',c:'꧂✿'},{n:'Cyber',o:'｢▓',c:'▓｣'},
+  {n:'Anime',o:'『',c:'』'},{n:'Angel',o:'✞⋆',c:'⋆✞'},{n:'Ninja',o:'⁻ᵒ⁻',c:'⁻ᵒ⁻'},
+  {n:'Toxic',o:'☢»',c:'«☢'},{n:'Void',o:'◤◢',c:'◥◣'},{n:'Dagger',o:'†⚔†',c:'†⚔†'},
+];
+
+const BNAMES=[
+  ['꧁☠Shadow☠꧂','★彡GhostKing彡★'],['𝓢𝓸𝓾𝓵𝓡𝓮𝓪𝓹𝓮𝓻','𝔇𝔞𝔯𝔨𝔏𝔬𝔯𝔡'],
+  ['⚔BladeStorm⚔','☠ViperX☠'],['꧁༒WarGod༒꧂','★彡Phantom彡★'],
+  ['𝐍𝐨𝐕𝐚𝐗','𝕿𝖎𝖙𝖆𝖓'],['【†Nemesis†】','〖☠Oblivion☠〗'],
+];
+const RANDS=['Shadow','Phantom','Blaze','Viper','Nova','Reaper','Storm','Titan','Dragon','Zero','Alpha','Omega','Apex','Fury','Eclipse','Nexus','Void','Wrath','Chaos','Specter'];
+
+// ══════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════
+const S={
+  txt:'Shadow',cs:'orig',sp:'none',fl:'ALL',fr:0,
+  clMems:[],clSt:'boldcursive',
+  lang:'en',theme:'dark',
+  favs:JSON.parse(localStorage.getItem('nf3_favs')||'[]'),
+  hist:JSON.parse(localStorage.getItem('nf3_hist')||'[]'),
+  bt:{vA:0,vB:0,nA:'꧁☠Shadow☠꧂',nB:'★彡GhostKing彡★',voted:false,history:JSON.parse(localStorage.getItem('nf3_bh')||'[]')},
+};
+
+// ══════════════════════════════════════════════════════════
+// THEME
+// ══════════════════════════════════════════════════════════
+function toggleTheme(){
+  S.theme = S.theme==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',S.theme);
+  localStorage.setItem('nf3_theme',S.theme);
+}
+
+// ══════════════════════════════════════════════════════════
+// LANGUAGE
+// ══════════════════════════════════════════════════════════
+function t(key){return(LANGS[S.lang]||LANGS.en)[key]||LANGS.en[key]||key}
+
+function setLang(code){
+  S.lang=code;
+  const L=LANGS[code]||LANGS.en;
+  document.documentElement.setAttribute('data-lang',code);
+  document.documentElement.setAttribute('lang',code);
+  document.documentElement.setAttribute('dir',L.dir||'ltr');
+  // Update flag/code in button
+  document.getElementById('langFlag').textContent=L.flag;
+  document.getElementById('langCode').textContent=L.code;
+  // Update indicator
+  document.getElementById('langIndicator').textContent=L.flag+' '+L.code;
+  // Highlight active
+  document.querySelectorAll('.lang-opt').forEach(o=>{
+    o.classList.toggle('active',o.getAttribute('data-lang')===code);
+  });
+  // Close dropdown
+  document.getElementById('langWrap').classList.remove('open');
+  // Apply translations to all i18n elements
+  applyI18n();
+  // Re-render dynamic content
+  buildFilters(); buildSyms(); renderAll(); rFrm(); rFavs();
+  if(document.getElementById('tab-battle').classList.contains('on'))rBattle();
+  localStorage.setItem('nf3_lang',code);
+}
+
+function applyI18n(){
+  // data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    const val=t(key);
+    if(val)el.textContent=val;
+  });
+  // data-i18n-ph (placeholders)
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const key=el.getAttribute('data-i18n-ph');
+    const val=t(key);
+    if(val)el.placeholder=val;
+  });
+  // Special: header subtitle
+  const hs=document.getElementById('hSubtitle');
+  if(hs)hs.textContent=t('header_sub');
+}
+
+function toggleLang(){
+  document.getElementById('langWrap').classList.toggle('open');
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#langWrap'))document.getElementById('langWrap').classList.remove('open');
+});
+
+// ══════════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════════
+function M(text,chars){const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';const o=[...chars];return[...text].map(c=>{const i=A.indexOf(c);return i>=0?o[i]:c}).join('')}
+function pr(raw){let tx=raw;if(S.cs==='upper')tx=tx.toUpperCase();if(S.cs==='lower')tx=tx.toLowerCase();if(S.sp==='one')tx=[...tx].join(' ');if(S.sp==='dot')tx=[...tx].join('·');return tx}
+function E(s){return s.replace(/'/g,"\\'")}
+function $(id){return document.getElementById(id)}
+function sv(id,v){const e=$(id);if(e)e.textContent=v}
+function toast(msg){const e=$('tst');e.textContent=msg;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+function cp(text,btn){navigator.clipboard.writeText(text).then(()=>{if(btn){const o=btn.textContent;btn.textContent=t('copied');btn.classList.add('ok');setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1400)}else toast(t('copied'))})}
+
+// ══════════════════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════════════════
+function TAB(id,el){
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nt').forEach(tb=>tb.classList.remove('on'));
+  $('tab-'+id).classList.add('on');el.classList.add('on');
+  if(id==='frames')rFrm();if(id==='favs')rFavs();if(id==='battle')rBattle();
+}
+
+// ══════════════════════════════════════════════════════════
+// INPUT
+// ══════════════════════════════════════════════════════════
+function oI(){S.txt=$('mi').value;updShr(S.txt);renderAll()}
+function clrI(){$('mi').value='';S.txt='';renderAll()}
+function rndN(){const b=RANDS[Math.floor(Math.random()*RANDS.length)];$('mi').value=b;S.txt=b;pHist(b);renderAll()}
+function sCase(c,el){S.cs=c;['cO','cU','cL'].forEach(id=>$(id).classList.remove('on'));el.classList.add('on');renderAll()}
+function sSpc(s,el){S.sp=s;['sN','sO','sD'].forEach(id=>$(id).classList.remove('on'));el.classList.add('on');renderAll()}
+function setGame(g,el){document.querySelectorAll('.gbtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');$('aig').value=g==='ff'?'freefire':g==='pubg'?'pubg':g==='rb'?'roblox':g==='mc'?'minecraft':g==='fn'?'fortnite':'any';rFrm()}
+
+// HISTORY
+function pHist(tx){if(!tx||tx.length<2)return;S.hist=[tx,...S.hist.filter(h=>h!==tx)].slice(0,12);localStorage.setItem('nf3_hist',JSON.stringify(S.hist));rHist()}
+function rHist(){const s=$('hst');if(!S.hist.length){s.style.display='none';return}s.style.display='flex';s.innerHTML=S.hist.map(h=>`<button class="hp" onclick="useH('${E(h)}')">↩ ${h}</button>`).join('')}
+function useH(h){$('mi').value=h;S.txt=h;renderAll()}
+
+// STYLES
+function buildFilters(){const tags=['ALL',...new Set(ST.map(s=>s.t))];$('frow').innerHTML=tags.map(tg=>`<button class="fc ${tg===S.fl?'on':''}" onclick="sFl('${tg}',this)">${tg}</button>`).join('')}
+function sFl(tag,el){S.fl=tag;document.querySelectorAll('.fc').forEach(c=>c.classList.remove('on'));el.classList.add('on');rCards()}
+function rCards(){
+  const base=pr(S.txt||'');
+  const list=S.fl==='ALL'?ST:ST.filter(s=>s.t===S.fl);
+  $('cg').innerHTML=list.map(s=>{
+    const r=base?s.f(base):'';const fav=S.favs.includes(r);
+    return`<div class="sc"><div class="ctag">${s.t} · ${s.l}</div>
+    <div class="cres">${r||'<span style="color:var(--t4);font-size:12px">'+t('input_placeholder')+'</span>'}</div>
+    <div class="ca">
+    ${r?`<button class="cpb" onclick="cp('${E(r)}',this)">${t('copied').replace('!','')}</button>`:''}
+    ${r?`<button class="fab ${fav?'on':''}" title="Favorite" onclick="svFav('${E(r)}')">★</button>`:''}
+    ${r?`<button class="vbt" title="Battle" onclick="s2B('${E(r)}')">⚔</button>`:''}
+    </div></div>`;
+  }).join('');
+}
+function renderAll(){rCards();rFrmOut();uC();updShr(S.txt)}
+
+// SYMBOLS — use translated category names
+function getSyms(){
+  return{
+    [t('sym_gaming')]:['⚔','🗡','🛡','⚡','💀','👑','🔥','💥','🎮','🏆','🎯','⛩','🌀','⚜','🔫'],
+    [t('sym_stars')]:['★','☆','✦','✧','✩','✪','✫','✭','✮','⭐','🌟','💫','✨','⋆','✯'],
+    [t('sym_crowns')]:['♛','♜','♝','♞','♟','👑','⚜','🏅','🥇','🎖','🎗','🏵','◈','❖','⊛'],
+    [t('sym_nature')]:['🌙','☀','🌊','❄','🌸','🌿','🍃','⚡','🌪','💧','🔮','🌈','☯','∞','Ω'],
+    [t('sym_borders')]:['꧁','꧂','༒','彡','ツ','ッ','シ','ヅ','⌁','⊱','⊰','⋆','卍','꩜','ꦿ'],
+    [t('sym_glitch')]:['̶','̷','̸','̴','̵','͎','͟','͠','͡','҉','̾','̿','͆','͛','͜'],
+    [t('sym_arabic')]:['ا','ب','ت','ج','ح','خ','د','ر','ز','س','ش','ص','ع','ف','ق'],
+  };
+}
+let sCat=null;
+function buildSyms(){const syms=getSyms();if(!sCat||!syms[sCat])sCat=Object.keys(syms)[0];$('symc').innerHTML=Object.keys(syms).map(c=>`<button class="scb ${c===sCat?'on':''}" onclick="sSCat('${E(c)}',this)">${c}</button>`).join('');rSymG()}
+function sSCat(c,el){sCat=c;document.querySelectorAll('.scb').forEach(b=>b.classList.remove('on'));el.classList.add('on');rSymG()}
+function rSymG(){const syms=getSyms();$('syg').innerHTML=(syms[sCat]||[]).map(s=>`<button class="sb" onclick="insS('${s}')">${s}</button>`).join('')}
+function insS(s){const inp=$('mi');const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+s+inp.value.slice(p);inp.selectionStart=inp.selectionEnd=p+s.length;S.txt=inp.value;inp.focus();renderAll()}
+
+// FRAMES
+function rFrm(){const b=S.txt||'Shadow';$('frmg').innerHTML=FRAMES.map((f,i)=>`<div class="fo ${i===S.fr?'on':''}" onclick="selF(${i},this)"><div class="fp">${f.o}${b}${f.c}</div><div class="fn2">${f.n}</div></div>`).join('');rFrmOut()}
+function selF(i,el){S.fr=i;document.querySelectorAll('.fo').forEach(e=>e.classList.remove('on'));el.classList.add('on');rFrmOut()}
+function rFrmOut(){const f=FRAMES[S.fr]||FRAMES[0];const b=S.txt||'Shadow';const el=$('frmo');if(el)el.textContent=f.o+b+f.c}
+function cpFrm(){const f=FRAMES[S.fr]||FRAMES[0];cp(f.o+(S.txt||'Shadow')+f.c);toast(t('copied'))}
+function cpAllFrm(){const b=S.txt||'Shadow';cp(FRAMES.map(f=>f.o+b+f.c).join('\n'));toast(t('all_copied'))}
+
+// AI
+async function genAI(){
+  const v=$('aiv').value,g=$('aig').value,l=$('ail').value,k=$('aik').value;
+  const grid=$('aigs');
+  grid.innerHTML=Array(12).fill(0).map(()=>`<div class="ac ld"><div class="an" style="background:var(--bg5);color:transparent;border-radius:3px">Loading…</div><div class="as" style="background:var(--bg5);color:transparent;width:60%;margin-top:5px;border-radius:3px">style</div></div>`).join('');
+  try{
+    const prompt=`You are a gaming name expert for Free Fire, PUBG, Roblox, Minecraft, Fortnite. Generate exactly 12 unique creative gamer names.
+Vibe: ${v}. Game: ${g}. Length: ${l}. ${k?'Must relate to: '+k:''}
+User interface language: ${S.lang}. If appropriate, incorporate language-specific characters or cultural references from that language/region, but names should still work well in the game context.
+Rules: Mix Latin text with Unicode fancy characters naturally. Use symbols like ꧁꧂ ★ ☆ ⚔ ✦ ☠ strategically. Names must feel authentic. Make them powerful, mysterious, or cool.
+Return ONLY valid JSON, no markdown: {"names":[{"name":"ExampleName","style":"Style description"}]} with exactly 12 objects.`;
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+    const data=await res.json();
+    const raw=data.content.find(b=>b.type==='text')?.text||'{}';
+    const parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    grid.innerHTML=(parsed.names||[]).map(n=>`<div class="ac" onclick="useAI('${E(n.name)}')"><div class="an">${n.name}</div><div class="as">${n.style||'Custom'}</div><button class="aub" onclick="event.stopPropagation();cp('${E(n.name)}')">${t('btn_copy_link').replace(' Link','')}</button></div>`).join('');
+  }catch(e){grid.innerHTML=`<div class="emp" style="grid-column:1/-1;color:var(--rd)">CONNECTION ERROR</div>`}
+}
+function useAI(name){$('mi').value=name;S.txt=name;pHist(name);TAB('styles',document.querySelector('.nt'));renderAll();toast(t('name_applied'))}
+
+// PROFILE
+function uC(){
+  const nm=$('pnm')?.value||S.txt||'Shadow';
+  const sid=$('pst')?.value||'plain';
+  let dn=nm;if(sid!=='plain'){const s=ST.find(f=>f.id===sid);if(s)dn=s.f(nm)}
+  sv('pnmEl',dn);sv('pgtEl',`☆ ${$('pgm')?.value||'Free Fire'}${$('pcl')?.value?' · '+$('pcl').value:''}`);
+  sv('ptlEl',$('ptl')?.value||'');sv('pkdEl',$('pkd')?.value||'');sv('pwnEl',$('pwn')?.value||'');
+  sv('phsEl',$('phs')?.value||'');sv('prkEl',$('prk')?.value||'');sv('pgmEl',$('pgm')?.value||'');
+  const av=$('pavEl');if(av)av.textContent=$('pem')?.value||'⚔';
+}
+function cpCard(){const tx=`★ ${$('pnmEl').textContent}\n${$('pgmEl').textContent} · ${$('prkEl').textContent}\nK/D: ${$('pkdEl').textContent} | ${t('stat_wins')}: ${$('pwnEl').textContent} | ${t('stat_hs')}: ${$('phsEl').textContent}\n"${$('ptlEl').textContent}"\n── Generated by NameForge`;cp(tx);toast(t('copied'))}
+function shrCard(){cp(location.href.split('?')[0]+'?name='+encodeURIComponent(S.txt));toast(t('link_copied'))}
+
+// CLAN
+function addMem(){const inp=$('cinp');const nm=inp.value.trim();if(!nm||S.clMems.includes(nm))return;S.clMems.push(nm);inp.value='';rClMems();rClOut()}
+function rmMem(nm){S.clMems=S.clMems.filter(m=>m!==nm);rClMems();rClOut()}
+function rClMems(){const el=$('clmems');if(!S.clMems.length){el.innerHTML=`<span style="font-family:var(--fm);font-size:10px;color:var(--t3);letter-spacing:2px">${t('clan_empty_hint')}</span>`;return}el.innerHTML=S.clMems.map(m=>`<div class="mt">${m}<button class="mr" onclick="rmMem('${E(m)}')">×</button></div>`).join('')}
+function sCS(s,el){S.clSt=s;document.querySelectorAll('#csC,#csG,#csB,#csD').forEach(b=>b.classList.remove('on'));el.classList.add('on');rClOut()}
+function rClOut(){const el=$('clout');if(!S.clMems.length){el.innerHTML=`<div class="emp" style="grid-column:1/-1">${t('clan_output_empty')}</div>`;return}const tag=$('ctag').value||'';const s=ST.find(f=>f.id===S.clSt)||ST[0];el.innerHTML=S.clMems.map((m,i)=>{const fn=tag?tag+s.f(m):s.f(m);return`<div class="cc"><div class="cr">${t('role_'+i)||'Member'}</div><div class="cn">${fn}</div><button class="ccp" onclick="cp('${E(fn)}',this)">${t('btn_copy_frame').replace(' Frame','')}</button></div>`}).join('')}
+
+// BATTLE
+function rBattle(){
+  const b=S.bt;
+  sv('bnA',b.nA);sv('bnB',b.nB);
+  const tot=b.vA+b.vB||1;
+  const pA=Math.round(b.vA/tot*100),pB=Math.round(b.vB/tot*100);
+  sv('bvA',b.vA);sv('bvB',b.vB);
+  sv('bpA',pA+'%');sv('bpB',pB+'%');
+  $('bbA').style.width=pA+'%';$('bbB').style.width=pB+'%';
+  [$('vbA'),$('vbB')].forEach(btn=>{if(btn){btn.disabled=b.voted;btn.textContent=t('btn_vote')}});
+  [$('baL'),$('baR')].forEach(c=>{if(c){c.classList.remove('win');const old=c.querySelector('.wcrown');if(old)old.remove()}});
+  if(b.voted&&b.vA+b.vB>0){const wCard=b.vA>b.vB?$('baL'):b.vB>b.vA?$('baR'):null;if(wCard){wCard.classList.add('win');const cr=document.createElement('div');cr.className='wcrown';cr.textContent='👑';wCard.appendChild(cr)}}
+  const msg=$('vmsg');if(b.voted){msg.style.display='block';msg.textContent=t('voted_msg')}else{msg.style.display='none'}
+  rBHist();
+}
+function stBattle(){const a=$('btA').value.trim(),b=$('btB').value.trim();if(!a||!b){toast('!');return}S.bt.nA=a;S.bt.nB=b;S.bt.vA=0;S.bt.vB=0;S.bt.voted=false;rBattle();toast(t('battle_started'))}
+function rndBattle(){const p=BNAMES[Math.floor(Math.random()*BNAMES.length)];$('btA').value=p[0];$('btB').value=p[1];stBattle()}
+function rstBattle(){S.bt.vA=0;S.bt.vB=0;S.bt.voted=false;rBattle();toast(t('votes_reset'))}
+function vote(side){
+  if(S.bt.voted){toast(t('already_voted'));return}
+  if(side==='A')S.bt.vA++;else S.bt.vB++;
+  S.bt.voted=true;
+  const tie=S.bt.vA===S.bt.vB;
+  const w=S.bt.vA>S.bt.vB?S.bt.nA:S.bt.vB>S.bt.vA?S.bt.nB:'TIE';
+  const lo=w===S.bt.nA?S.bt.nB:w===S.bt.nB?S.bt.nA:'TIE';
+  S.bt.history.unshift({w,lo,sW:Math.max(S.bt.vA,S.bt.vB),sL:Math.min(S.bt.vA,S.bt.vB),tie});
+  if(S.bt.history.length>10)S.bt.history.pop();
+  localStorage.setItem('nf3_bh',JSON.stringify(S.bt.history));
+  rBattle();
+}
+function s2B(name){$('btA').value=name;TAB('battle',document.querySelectorAll('.nt')[5]);toast(t('sent_to_battle'))}
+function rBHist(){const el=$('bhist');if(!S.bt.history.length){el.innerHTML=`<div class="emp">${t('battle_no_history')}</div>`;return}el.innerHTML=S.bt.history.map(h=>`<div class="bhr">${h.tie?`<span class="bhw">TIE: ${h.w} vs ${h.lo}</span>`:`<span class="bhw">👑 ${h.w}</span><span class="bhv"> beat </span><span class="bhl">${h.lo}</span>`}<span class="bhs">${h.sW} — ${h.sL}</span></div>`).join('')}
+
+// FAVORITES
+function svFav(text){if(!S.favs.includes(text)){S.favs.unshift(text);if(S.favs.length>60)S.favs.pop();localStorage.setItem('nf3_favs',JSON.stringify(S.favs));toast(t('saved'));uFavC();rFavs()}else toast(t('already_saved'))}
+function uFavC(){const e=$('favc');e.textContent=S.favs.length?`(${S.favs.length})`:''}
+function rFavs(){const el=$('fvsct');if(!S.favs.length){el.innerHTML=`<div class="emp">${t('favs_empty')}</div>`;return}el.innerHTML=`<div class="fg2">${S.favs.map((f,i)=>`<div class="fvc"><div class="fvn">${f}</div><div class="fva"><button class="ib" onclick="cp('${E(f)}')" title="Copy">⎘</button><button class="ib" onclick="useH('${E(f)}')" title="Use">↩</button><button class="ib d" onclick="rmFav(${i})" title="Remove">×</button></div></div>`).join('')}</div>`}
+function rmFav(i){S.favs.splice(i,1);localStorage.setItem('nf3_favs',JSON.stringify(S.favs));uFavC();rFavs()}
+function clrFavs(){if(confirm(t('btn_clear_all')+'?')){S.favs=[];localStorage.setItem('nf3_favs','[]');uFavC();rFavs()}}
+
+// SHARE
+function updShr(n){const e=$('shp');if(e)e.textContent=n?'?name='+encodeURIComponent(n):''}
+function cpShr(){cp(location.href.split('?')[0]+(S.txt?'?name='+encodeURIComponent(S.txt):''));toast(t('link_copied'))}
+
+// ══════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════
+(function init(){
+  // Restore theme
+  const savedTheme=localStorage.getItem('nf3_theme')||'dark';
+  S.theme=savedTheme;
+  document.documentElement.setAttribute('data-theme',savedTheme);
+
+  // Restore language
+  const savedLang=localStorage.getItem('nf3_lang')||'en';
+  S.lang=savedLang;
+  const L=LANGS[savedLang]||LANGS.en;
+  document.documentElement.setAttribute('data-lang',savedLang);
+  document.documentElement.setAttribute('lang',savedLang);
+  document.documentElement.setAttribute('dir',L.dir||'ltr');
+  document.getElementById('langFlag').textContent=L.flag;
+  document.getElementById('langCode').textContent=L.code;
+  document.getElementById('langIndicator').textContent=L.flag+' '+L.code;
+  document.querySelectorAll('.lang-opt').forEach(o=>{
+    o.classList.toggle('active',o.getAttribute('data-lang')===savedLang);
+  });
+
+  // URL param
+  const p=new URLSearchParams(location.search).get('name');
+  if(p){$('mi').value=p;S.txt=p}
+
+  applyI18n();
+  buildFilters();buildSyms();rHist();renderAll();rFrm();uFavC();updShr(S.txt);
+})();
+</script>
+</body>
+</html>
