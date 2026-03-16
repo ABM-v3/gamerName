@@ -640,7 +640,7 @@ footer{border-top:1px solid var(--br);padding:22px 0}
   </div>
 
   <div class="sbar">
-    <div class="surl">nameforge.netlify.app<span id="shp"></span></div>
+    <div class="surl"><span id="siteUrl">nameforge.netlify.app</span><span id="shp"></span></div>
     <div style="display:flex;gap:8px;align-items:center">
       <span class="lang-indicator" id="langIndicator">🌐 EN</span>
       <button class="btn btn-g btn-sm" onclick="cpShr()" data-i18n="btn_copy_link">Copy Link</button>
@@ -1001,7 +1001,7 @@ function rCards(){
     return`<div class="sc"><div class="ctag">${s.t} · ${s.l}</div>
     <div class="cres">${r||'<span style="color:var(--t4);font-size:12px">'+t('input_placeholder')+'</span>'}</div>
     <div class="ca">
-    ${r?`<button class="cpb" onclick="cp('${E(r)}',this)">${t('copied').replace('!','')}</button>`:''}
+    ${r?`<button class="cpb" onclick="cp('${E(r)}',this)">Copy</button>`:''}
     ${r?`<button class="fab ${fav?'on':''}" title="Favorite" onclick="svFav('${E(r)}')">★</button>`:''}
     ${r?`<button class="vbt" title="Battle" onclick="s2B('${E(r)}')">⚔</button>`:''}
     </div></div>`;
@@ -1114,8 +1114,17 @@ function rFavs(){const el=$('fvsct');if(!S.favs.length){el.innerHTML=`<div class
 function rmFav(i){S.favs.splice(i,1);localStorage.setItem('nf3_favs',JSON.stringify(S.favs));uFavC();rFavs()}
 function clrFavs(){if(confirm(t('btn_clear_all')+'?')){S.favs=[];localStorage.setItem('nf3_favs','[]');uFavC();rFavs()}}
 
-// SHARE
-function updShr(n){const e=$('shp');if(e)e.textContent=n?'?name='+encodeURIComponent(n):''}
+// SHARE — see bottom of file for full implementation
+
+// ══════════════════════════════════════════════════════════
+// SHARE URL — dynamic, works on any domain
+// ══════════════════════════════════════════════════════════
+function getSiteUrl(){return location.hostname+(location.port?':'+location.port:'');}
+function updShr(n){
+  const e=$('shp');const su=$('siteUrl');
+  if(su)su.textContent=getSiteUrl();
+  if(e)e.textContent=n?'?name='+encodeURIComponent(n):'';
+}
 function cpShr(){cp(location.href.split('?')[0]+(S.txt?'?name='+encodeURIComponent(S.txt):''));toast(t('link_copied'))}
 
 // ══════════════════════════════════════════════════════════
@@ -1141,12 +1150,30 @@ function cpShr(){cp(location.href.split('?')[0]+(S.txt?'?name='+encodeURICompone
     o.classList.toggle('active',o.getAttribute('data-lang')===savedLang);
   });
 
-  // URL param
+  // URL param — preload name from shareable link
   const p=new URLSearchParams(location.search).get('name');
   if(p){$('mi').value=p;S.txt=p}
+  else{$('mi').value=S.txt;}
 
+  // Apply all translations first
   applyI18n();
-  buildFilters();buildSyms();rHist();renderAll();rFrm();uFavC();updShr(S.txt);
+
+  // Build all UI — order matters
+  buildFilters();
+  buildSyms();
+  rHist();
+
+  // Render cards immediately — this is the main fix
+  // Use requestAnimationFrame to ensure DOM is painted first
+  requestAnimationFrame(()=>{
+    renderAll();
+    rFrm();
+    uFavC();
+    updShr(S.txt);
+    // Set site URL in share bar dynamically
+    const su=$('siteUrl');
+    if(su)su.textContent=getSiteUrl();
+  });
 })();
 </script>
 </body>
